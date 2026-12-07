@@ -7,58 +7,8 @@
 
 from __future__ import annotations
 
-from csv_profiler import (
-    __version__,
-    BASE_STAT_KEYS,
-    ColumnAccumulator,
-    DEFAULT_DELIMITER,
-    DEFAULT_ENCODING,
-    DEFAULT_MISSING_VALUES,
-    MEAN_PRECISION,
-    NUMERIC_STAT_KEYS,
-    ProfileError,
-    StreamingProfiler,
-    build_parser,
-    compute_column_stats,
-    format_error,
-    format_report,
-    main,
-    normalize_missing_values,
-    parse_csv_text,
-    profile_columns,
-    profile_csv_path,
-    profile_csv_text,
-    profile_stream,
-    read_csv_path,
-    run_cli,
-)
-
-__all__ = [
-    "__version__",
-    "BASE_STAT_KEYS",
-    "ColumnAccumulator",
-    "DEFAULT_DELIMITER",
-    "DEFAULT_ENCODING",
-    "DEFAULT_MISSING_VALUES",
-    "MEAN_PRECISION",
-    "NUMERIC_STAT_KEYS",
-    "ProfileError",
-    "StreamingProfiler",
-    "build_parser",
-    "compute_column_stats",
-    "format_error",
-    "format_report",
-    "main",
-    "normalize_missing_values",
-    "parse_csv_text",
-    "profile_columns",
-    "profile_csv_path",
-    "profile_csv_text",
-    "profile_stream",
-    "read_csv_path",
-    "run_cli",
-]
-
+from csv_profiler import *  # noqa: F401,F403 - re-export the authoritative public API
+from csv_profiler import __all__, __version__, cli as _cli
 
 if __name__ == "__main__":
     raise SystemExit(run_cli())
