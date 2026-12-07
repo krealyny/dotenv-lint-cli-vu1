@@ -11,4 +11,4 @@ from csv_profiler import *  # noqa: F401,F403 - re-export the authoritative publ
 from csv_profiler import __all__, __version__, cli as _cli
 
 if __name__ == "__main__":
-    raise SystemExit(run_cli())
+    raise SystemExit(_cli.main())
