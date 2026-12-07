@@ -8,7 +8,7 @@ Public API:
     * :func:`profile_columns` / :func:`compute_column_stats`
     * :func:`parse_csv_text` / :func:`read_csv_path`
     * :func:`format_report` / :func:`format_error` / :func:`run_cli` / :func:`main`
-    * :class:`ProfileError` / :class:`StreamingProfiler`
+    * :class:`ProfileError` / :class:`StreamingProfiler` / :class:`ColumnAccumulator`
     * ``__version__``: current package release version
 """
 
