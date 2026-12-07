@@ -1,4 +1,8 @@
-"""Result formatting and command-line interface for :mod:`csv_profiler`."""
+"""Result formatting and command-line interface for :mod:`csv_profiler`.
+
+This module owns the single CLI call chain used by ``python profiler.py``,
+``python -m csv_profiler``, and ``python -m csv_profiler.cli``.
+"""
 
 from __future__ import annotations
 
