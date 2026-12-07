@@ -1,5 +1,8 @@
 """Lightweight streaming CSV column profiler using Python standard library only.
 
+This module is the authoritative public API of the package; ``profiler.py`` is a
+compatibility facade that re-exports these same objects.
+
 Public API:
     * :func:`profile_csv_text` / :func:`profile_csv_path` / :func:`profile_stream`
     * :func:`profile_columns` / :func:`compute_column_stats`
