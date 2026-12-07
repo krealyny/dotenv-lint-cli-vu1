@@ -1,7 +1,8 @@
 """Compatibility facade for :mod:`csv_profiler`.
 
-``profile_csv_text`` and the CLI entrypoint remain available at the original
-module path; all implementation now lives in the ``csv_profiler`` package.
+``profiler.py`` forwards all public exports and CLI execution to the
+``csv_profiler`` package; the canonical implementation and ``__all__`` live in
+``csv_profiler/__init__.py``.
 """
 
 from __future__ import annotations
