@@ -1,4 +1,4 @@
-node_modules/
+# Python caches and bytecode
 __pycache__/
 *.pyc
 .env
