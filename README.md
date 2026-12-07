@@ -25,7 +25,7 @@ There is no command-line entrypoint in `profiler.py` at this baseline: invoking 
 ## Run Tests
 
 ```bash
-python -m unittest -v
+python -m unittest discover -v
 ```
 
 ## Author
