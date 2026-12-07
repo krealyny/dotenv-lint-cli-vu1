@@ -190,6 +190,7 @@ def run_cli(
 
 
 def main() -> int:
+    """Canonical CLI entrypoint shared by all package and facade launchers."""
     return run_cli()
 
 
