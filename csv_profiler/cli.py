@@ -11,7 +11,7 @@ import csv
 import io
 import json
 import sys
-from typing import Any, Iterable, Mapping, Optional, Sequence, TextIO
+from typing import Any, Mapping, Optional, Sequence, TextIO
 
 from . import __version__
 from .core import profile_csv_path, profile_stream
