@@ -23,6 +23,7 @@ For each column, the report contains `count` (data rows), `missing` (empty or wh
 There is no command-line entrypoint in `profiler.py` at this baseline: invoking `python profiler.py` performs no action and exits with status 0. Use the function directly or import it from Python code.
 
 ## Run Tests
+
 ```bash
 python -m unittest -v
 ```
