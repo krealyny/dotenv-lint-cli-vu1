@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import unittest
 from profiler import profile_csv_text
 
