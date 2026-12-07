@@ -120,6 +120,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Fail with line/column details when a non-missing cell is not a finite number.",
     )
+    parser.add_argument(
+        "--version",
+        action=_VersionAction,
+        help="Print the package version and exit.",
+    )
     return parser
 
 
