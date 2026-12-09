@@ -14,3 +14,15 @@ def profile_columns(columns: Mapping[str, Sequence[str]]) -> Dict[str, Dict[str,
         field: compute_column_stats(values)
         for field, values in columns.items()
     }
+
+
+def profile_csv_text(text: str) -> Dict[str, Dict[str, Any]]:
+    """Profile CSV text and return a per-column statistics report."""
+    return profile_columns(parse_csv_text(text))
+
+
+def profile_csv_path(
+    path: str, encoding: str = DEFAULT_ENCODING
+) -> Dict[str, Dict[str, Any]]:
+    """Profile a CSV file on disk and return a per-column statistics report."""
+    return profile_columns(read_csv_path(path, encoding=encoding))
