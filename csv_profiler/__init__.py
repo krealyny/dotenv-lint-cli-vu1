@@ -8,3 +8,13 @@ Public API:
 """
 
 from __future__ import annotations
+
+from .cli import build_parser, format_report, main, run_cli
+from .core import profile_columns, profile_csv_path, profile_csv_text
+from .io import DEFAULT_ENCODING, parse_csv_text, read_csv_path
+from .stats import (
+    BASE_STAT_KEYS,
+    MEAN_PRECISION,
+    NUMERIC_STAT_KEYS,
+    compute_column_stats,
+)
