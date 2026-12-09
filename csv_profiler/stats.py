@@ -34,3 +34,14 @@ def compute_column_stats(values: Sequence[str]) -> Dict[str, Any]:
         if number is None:
             break
         numbers.append(number)
+
+    info: Dict[str, Any] = {
+        "count": len(values),
+        "missing": len(values) - len(non_empty),
+        "unique": len(set(non_empty)),
+    }
+    if numbers and len(numbers) == len(non_empty):
+        info["min"] = min(numbers)
+        info["max"] = max(numbers)
+        info["mean"] = round(statistics.mean(numbers), MEAN_PRECISION)
+    return info
