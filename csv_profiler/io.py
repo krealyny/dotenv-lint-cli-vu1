@@ -23,3 +23,9 @@ def parse_csv_text(text: str) -> Dict[str, List[str]]:
         for field in fieldnames:
             columns[field].append((row.get(field) or "").strip())
     return columns
+
+
+def read_csv_path(path: str, encoding: str = DEFAULT_ENCODING) -> Dict[str, List[str]]:
+    """Read a CSV file from disk and return its parsed columns."""
+    with open(path, "r", encoding=encoding, newline="") as handle:
+        return parse_csv_text(handle.read())
