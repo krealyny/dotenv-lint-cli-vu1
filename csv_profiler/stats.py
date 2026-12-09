@@ -21,3 +21,16 @@ def _as_finite_float(value: str) -> float | None:
 
 def compute_column_stats(values: Sequence[str]) -> Dict[str, Any]:
     """Summarize one column of stripped cell values.
+
+    ``count`` is the number of data rows, ``missing`` the number of empty
+    strings, and ``unique`` the number of distinct non-empty values. When every
+    non-empty value is a finite float, ``min``, ``max`` and ``mean`` (rounded to
+    ``MEAN_PRECISION`` decimals) are included as well.
+    """
+    non_empty = [value for value in values if value != ""]
+    numbers: List[float] = []
+    for value in non_empty:
+        number = _as_finite_float(value)
+        if number is None:
+            break
+        numbers.append(number)
