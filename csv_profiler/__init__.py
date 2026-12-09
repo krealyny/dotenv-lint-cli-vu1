@@ -18,3 +18,20 @@ from .stats import (
     NUMERIC_STAT_KEYS,
     compute_column_stats,
 )
+
+__all__ = [
+    "BASE_STAT_KEYS",
+    "DEFAULT_ENCODING",
+    "MEAN_PRECISION",
+    "NUMERIC_STAT_KEYS",
+    "build_parser",
+    "compute_column_stats",
+    "format_report",
+    "main",
+    "parse_csv_text",
+    "profile_columns",
+    "profile_csv_path",
+    "profile_csv_text",
+    "read_csv_path",
+    "run_cli",
+]
