@@ -8,3 +8,18 @@ from typing import Dict, List
 
 DEFAULT_ENCODING = "utf-8"
 
+
+def parse_csv_text(text: str) -> Dict[str, List[str]]:
+    """Parse CSV text into a mapping of column name to stripped cell values.
+
+    Leading and trailing whitespace around the whole input is ignored, matching
+    the historical ``profiler.profile_csv_text`` behavior. Header names are kept
+    verbatim; unnamed columns (from empty header cells) are skipped.
+    """
+    reader = csv.DictReader(io.StringIO(text.strip()))
+    fieldnames = [field for field in (reader.fieldnames or []) if field is not None]
+    columns: Dict[str, List[str]] = {field: [] for field in fieldnames}
+    for row in reader:
+        for field in fieldnames:
+            columns[field].append((row.get(field) or "").strip())
+    return columns
