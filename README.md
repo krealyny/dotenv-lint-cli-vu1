@@ -20,7 +20,7 @@ test_profiler.py         Unit tests for all layers, facade compatibility, and CL
 
 ### Migrating from `profiler.py`
 
-`profiler.py` exposes a single public function:
+Existing imports continue to work unchanged:
 
 ```python
 from profiler import profile_csv_text
