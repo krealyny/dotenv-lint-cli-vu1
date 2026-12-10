@@ -41,23 +41,5 @@ __all__ = [
 ]
 
 
-    report: Dict[str, Dict[str, Any]] = {}
-    for field, values in columns.items():
-        non_empty = [v for v in values if v != ""]
-        nums: List[float] = []
-        for v in non_empty:
-            try:
-                nums.append(float(v))
-            except ValueError:
-                pass
-        info: Dict[str, Any] = {
-            "count": len(values),
-            "missing": len(values) - len(non_empty),
-            "unique": len(set(non_empty)),
-        }
-        if nums and len(nums) == len(non_empty):
-            info["min"] = min(nums)
-            info["max"] = max(nums)
-            info["mean"] = round(statistics.mean(nums), 4)
-        report[field] = info
-    return report
+if __name__ == "__main__":
+    raise SystemExit(run_cli())
