@@ -1,4 +1,8 @@
-"""Lightweight CSV column profiler using Python standard library only."""
+"""Compatibility facade for :mod:`csv_profiler`.
+
+``profile_csv_text`` and the CLI entrypoint remain available at the original
+module path; all implementation now lives in the ``csv_profiler`` package.
+"""
 
 from __future__ import annotations
 import csv
