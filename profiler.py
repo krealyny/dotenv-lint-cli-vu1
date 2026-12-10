@@ -40,12 +40,6 @@ __all__ = [
     "run_cli",
 ]
 
-def profile_csv_text(text: str) -> Dict[str, Dict[str, Any]]:
-    reader = csv.DictReader(io.StringIO(text.strip()))
-    columns: Dict[str, List[str]] = {field: [] for field in (reader.fieldnames or [])}
-    for row in reader:
-        for field in columns:
-            columns[field].append((row.get(field) or "").strip())
 
     report: Dict[str, Dict[str, Any]] = {}
     for field, values in columns.items():
