@@ -5,10 +5,6 @@ module path; all implementation now lives in the ``csv_profiler`` package.
 """
 
 from __future__ import annotations
-import csv
-import io
-import statistics
-from typing import Dict, List, Any
 
 
 def profile_csv_text(text: str) -> Dict[str, Dict[str, Any]]:
