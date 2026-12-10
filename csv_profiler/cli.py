@@ -32,3 +32,28 @@ def format_report(report: Mapping[str, Mapping[str, Any]]) -> str:
     return buffer.getvalue()
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="profiler.py",
+        description="Profile the columns of a CSV file.",
+    )
+    parser.add_argument(
+        "path",
+        nargs="?",
+        help="Path to a CSV file, or '-' to read from stdin; omit for no-op compatibility mode.",
+    )
+    parser.add_argument(
+        "--encoding",
+        default=DEFAULT_ENCODING,
+        help=f"Text encoding for the input file (default: {DEFAULT_ENCODING}).",
+    )
+    return parser
+
+
+def run_cli(
+    argv: Optional[Sequence[str]] = None,
+    stdout: Optional[TextIO] = None,
+    stderr: Optional[TextIO] = None,
+    stdin: Optional[TextIO] = None,
+) -> int:
+    """Run the CLI and return a process exit status.
