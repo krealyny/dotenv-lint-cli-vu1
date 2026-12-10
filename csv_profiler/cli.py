@@ -68,3 +68,27 @@ def run_cli(
 
     if args.path is None:
         return 0
+
+    try:
+        if args.path == "-":
+            text = input_stream.read()
+        else:
+            with open(args.path, "r", encoding=args.encoding, newline="") as handle:
+                text = handle.read()
+        report = profile_csv_text(text)
+    except (OSError, UnicodeError) as exc:
+        print(f"error: {exc}", file=err)
+        return 1
+
+    output = format_report(report)
+    if output:
+        out.write(output)
+    return 0
+
+
+def main() -> int:
+    return run_cli()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
