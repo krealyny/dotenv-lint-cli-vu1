@@ -65,7 +65,17 @@ Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENC
 
 ## CLI
 
-There is no command-line entrypoint in `profiler.py` at this baseline: invoking `python profiler.py` performs no action and exits with status 0. Use the function directly or import it from Python code.
+Running `python profiler.py` or `python -m csv_profiler` with no arguments produces no output and exits with status 0 (baseline no-op compatibility).
+
+Pass a file path to print a CSV-formatted report; pass `-` to read from stdin:
+
+```bash
+python profiler.py data.csv
+python -m csv_profiler data.csv --encoding utf-8
+python profiler.py - < data.csv
+```
+
+Unreadable files are reported to stderr with exit status 1.
 
 ## Run Tests
 
