@@ -46,7 +46,22 @@ summary = profile_csv_text("name,score\nalice,90\nbob,80\ncharlie,\n")
 # }
 ```
 
-For each column, the report contains `count` (data rows), `missing` (empty or whitespace-only cells), and `unique` (distinct non-empty values, stripped). When every non-empty value parses as a float, `min`, `max`, and `mean` (rounded to 4 decimals) are included as well.
+For each column, the report contains `count` (data rows), `missing` (empty or whitespace-only cells), and `unique` (distinct non-empty values, stripped). When every non-empty value parses as a finite float, `min`, `max`, and `mean` (rounded to 4 decimals) are included as well.
+
+Additional public helpers:
+
+| Function | Module | Description |
+| --- | --- | --- |
+| `parse_csv_text(text)` | `csv_profiler.io` | Parse CSV text into `{column: [stripped values]}`. |
+| `read_csv_path(path, encoding="utf-8")` | `csv_profiler.io` | Read a CSV file and parse its columns. |
+| `compute_column_stats(values)` | `csv_profiler.stats` | Compute the stats dict for a single column. |
+| `profile_columns(columns)` | `csv_profiler.core` | Profile already-parsed column data. |
+| `profile_csv_text(text)` | `csv_profiler.core` | Parse and profile CSV text. |
+| `profile_csv_path(path, encoding="utf-8")` | `csv_profiler.core` | Read and profile a CSV file. |
+| `format_report(report)` | `csv_profiler.cli` | Render a report as CSV text. |
+| `build_parser()` / `run_cli(argv=None, ...)` / `main()` | `csv_profiler.cli` | Build the CLI parser / run the CLI programmatically. |
+
+Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENCODING`.
 
 ## CLI
 
