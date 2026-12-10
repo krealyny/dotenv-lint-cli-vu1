@@ -6,6 +6,39 @@ module path; all implementation now lives in the ``csv_profiler`` package.
 
 from __future__ import annotations
 
+from csv_profiler import (
+    BASE_STAT_KEYS,
+    DEFAULT_ENCODING,
+    MEAN_PRECISION,
+    NUMERIC_STAT_KEYS,
+    build_parser,
+    compute_column_stats,
+    format_report,
+    main,
+    parse_csv_text,
+    profile_columns,
+    profile_csv_path,
+    profile_csv_text,
+    read_csv_path,
+    run_cli,
+)
+
+__all__ = [
+    "BASE_STAT_KEYS",
+    "DEFAULT_ENCODING",
+    "MEAN_PRECISION",
+    "NUMERIC_STAT_KEYS",
+    "build_parser",
+    "compute_column_stats",
+    "format_report",
+    "main",
+    "parse_csv_text",
+    "profile_columns",
+    "profile_csv_path",
+    "profile_csv_text",
+    "read_csv_path",
+    "run_cli",
+]
 
 def profile_csv_text(text: str) -> Dict[str, Dict[str, Any]]:
     reader = csv.DictReader(io.StringIO(text.strip()))
