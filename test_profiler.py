@@ -6,7 +6,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from profiler import profile_csv_text
+import csv_profiler
+from csv_profiler import (
+    compute_column_stats,
+    format_report,
+    parse_csv_text,
+    profile_columns,
+    profile_csv_path,
+    profile_csv_text,
+    run_cli,
+)
+from profiler import profile_csv_text as legacy_profile_csv_text
 
 
 class TestCsvProfiler(unittest.TestCase):
