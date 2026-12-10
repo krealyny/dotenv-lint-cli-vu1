@@ -171,6 +171,28 @@ class TestCliBaseline(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "")
 
+    def test_package_cli_matches_facade_cli(self):
+        script = Path(__file__).with_name("profiler.py")
+        sample = "value\n10\n20\n"
+        direct = subprocess.run(
+            [sys.executable, str(script), "-"],
+            input=sample,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        as_module = subprocess.run(
+            [sys.executable, "-m", "csv_profiler", "-"],
+            input=sample,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(direct.returncode, 0)
+        self.assertEqual(as_module.returncode, 0)
+        self.assertEqual(direct.stdout, as_module.stdout)
+        self.assertIn("value,2,0,2,10.0,20.0,15.0", direct.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
