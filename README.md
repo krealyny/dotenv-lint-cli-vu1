@@ -2,7 +2,23 @@
 
 Lightweight Python standard-library utility to profile CSV datasets (missing counts, distinct values, min/max/mean).
 
-## API
+## Module Structure
+
+The implementation lives in the `csv_profiler` package; `profiler.py` remains as a backward-compatible facade.
+
+```text
+profiler.py              Compatibility facade: re-exports the public API and delegates CLI execution
+csv_profiler/
+  __init__.py            Public package API and version-free exports
+  __main__.py            `python -m csv_profiler` entrypoint
+  io.py                  CSV text parsing and file reading (parse_csv_text, read_csv_path)
+  stats.py               Column statistics (compute_column_stats, stat key constants)
+  core.py                Orchestration (profile_columns, profile_csv_text, profile_csv_path)
+  cli.py                 Result formatting and CLI (format_report, build_parser, run_cli, main)
+test_profiler.py         Unit tests for all layers, facade compatibility, and CLI behavior
+```
+
+### Migrating from `profiler.py`
 
 `profiler.py` exposes a single public function:
 
