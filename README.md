@@ -24,6 +24,20 @@ Existing imports continue to work unchanged:
 
 ```python
 from profiler import profile_csv_text
+```
+
+New code should prefer the package entrypoint (identical function objects are re-exported by `profiler.py`):
+
+```python
+from csv_profiler import profile_csv_text, profile_csv_path
+```
+
+## API
+
+`csv_profiler` (and `profiler.py`) exposes:
+
+```python
+from csv_profiler import profile_csv_text
 
 summary = profile_csv_text("name,score\nalice,90\nbob,80\ncharlie,\n")
 # {
