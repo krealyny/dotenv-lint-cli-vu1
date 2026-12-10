@@ -57,3 +57,14 @@ def run_cli(
     stdin: Optional[TextIO] = None,
 ) -> int:
     """Run the CLI and return a process exit status.
+
+    With no arguments the command produces no output and returns 0, preserving
+    the no-op behavior of the original ``profiler.py`` script.
+    """
+    out = stdout if stdout is not None else sys.stdout
+    err = stderr if stderr is not None else sys.stderr
+    input_stream = stdin if stdin is not None else sys.stdin
+    args = build_parser().parse_args(list(argv) if argv is not None else None)
+
+    if args.path is None:
+        return 0
