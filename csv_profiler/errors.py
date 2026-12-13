@@ -27,6 +27,28 @@ class ProfileError(Exception):
         self.column = column if isinstance(column, str) else None
         self.code = code
 
+    @staticmethod
+    def _validate_line(line: Any) -> Optional[int]:
+        if line is None or isinstance(line, bool):
+            return None
+        if isinstance(line, int) and line > 0:
+            return line
+        return None
+
+    @classmethod
+    def from_exception(
+        cls,
+        exc: Exception,
+        *,
+        line: Optional[int] = None,
+        column: Optional[str] = None,
+        code: str = "row_validation",
+    ) -> ProfileError:
+        """Wrap a non-structured exception while retaining line/column context."""
+        if isinstance(exc, cls):
+            return exc
+        return cls(str(exc) or type(exc).__name__, line=line, column=column, code=code)
+
     def __str__(self) -> str:
         parts = []
         if self.line is not None:
