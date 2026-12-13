@@ -127,8 +127,8 @@ def profile_columns(
             code="ragged_columns",
         )
     for row_index in range(lengths[0] if lengths else 0):
-        for name, values in columns.items():
-            profiler.add_value(name, values[row_index], line=row_index + 2)
+        for name in names:
+            profiler.add_value(name, columns[name][row_index], line=row_index + 2)
     return profiler.report()
 
 
