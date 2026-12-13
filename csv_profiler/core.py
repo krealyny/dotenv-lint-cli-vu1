@@ -19,7 +19,7 @@ characteristics.
 from __future__ import annotations
 
 import io
-from typing import Any, Dict, Iterable, Mapping, Optional, Sequence, TextIO
+from typing import Any, Callable, Dict, Iterable, Mapping, Optional, Sequence, TextIO
 
 from .errors import ProfileError
 from .io import (
