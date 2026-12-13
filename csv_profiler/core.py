@@ -38,6 +38,76 @@ from .stats import (
 )
 
 
+class _ProfilePipeline:
+    """Bind the four aggregation stages for one profiling run."""
+
+    def __init__(self, profiler: StreamingProfiler) -> None:
+        self.profiler = profiler
+        self._positions: Dict[str, int] = {}
+
+    # Stage 1: header parsing
+    def parse_header(self, columns: Sequence[str], positions: Optional[Dict[str, int]] = None) -> None:
+        """Register ordered columns and their positions for row dispatch."""
+        if positions is None:
+            positions = {name: index for index, name in enumerate(columns)}
+        if len(positions) != len(columns):
+            raise ProfileError("column positions do not match the header", code="invalid_header")
+        self.profiler.set_columns(columns)
+        self._positions = dict(positions)
+
+    # Stage 2: per-row validation hook
+    def validate_row(self, row: Sequence[str], *, line: Optional[int] = None) -> None:
+        """Validate structural row invariants before dispatch.
+
+        Short and long rows are tolerated by the CSV profiler (short rows are
+        padded with missing values, extra fields ignored), so the default hook
+        only rejects non-sequence / non-string cells. Subclasses or callers can
+        override ``row_validator`` to enforce stricter row policies.
+        """
+        if not isinstance(row, Sequence) or isinstance(row, (str, bytes)):
+            raise ProfileError(
+                f"row must be a sequence of strings, got {type(row).__name__}",
+                line=line,
+                code="invalid_row",
+            )
+        for index, cell in enumerate(row):
+            if not isinstance(cell, str):
+                raise ProfileError(
+                    f"cell at position {index} must be a string, got {type(cell).__name__}",
+                    line=line,
+                    code="invalid_cell",
+                )
+
+    # Stage 3: accumulator dispatch
+    def dispatch_row(self, row: Sequence[str], *, line: Optional[int] = None) -> None:
+        """Validate and dispatch one row to the column accumulators."""
+        self.validate_row(row, line=line)
+        self.profiler.add_row(row, positions=self._positions, line=line)
+
+    # Stage 4: result assembly
+    def assemble_report(self) -> Dict[str, Dict[str, Any]]:
+        """Assemble the final report from all column accumulators."""
+        return self.profiler.report()
+
+
+def _run_pipeline(
+    profiler: StreamingProfiler,
+    rows: Iterable[tuple[Optional[int], Sequence[str]]],
+    *,
+    columns: Sequence[str],
+    positions: Optional[Dict[str, int]] = None,
+    row_validator: Optional[Callable[[Sequence[str], Optional[int]], None]] = None,
+) -> Dict[str, Dict[str, Any]]:
+    """Execute the four stages over an iterable of ``(line, row)`` pairs."""
+    pipeline = _ProfilePipeline(profiler)
+    pipeline.parse_header(columns, positions=positions)
+    if row_validator is not None:
+        pipeline.validate_row = row_validator  # type: ignore[method-assign]
+    for line, row in rows:
+        pipeline.dispatch_row(row, line=line)
+    return pipeline.assemble_report()
+
+
 def profile_columns(
     columns: Mapping[str, Sequence[str]],
     *,
