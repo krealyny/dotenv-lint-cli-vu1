@@ -145,10 +145,15 @@ def profile_stream(
         missing_values=missing_values, strict_numeric=strict_numeric
     )
     table = StreamingCsvReader(stream, delimiter=delimiter)
-    profiler.set_columns(table.read_header())
-    for line, row in table:
-        profiler.add_row(row, positions=table.positions, line=line)
-    return profiler.report()
+    columns = table.read_header()
+    rows = ((line, row) for line, row in table)
+    return _run_pipeline(
+        profiler,
+        rows,
+        columns=columns,
+        positions=table.positions,
+        row_validator=row_validator,
+    )
 
 
 def profile_csv_text(
