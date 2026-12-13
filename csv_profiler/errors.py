@@ -23,8 +23,8 @@ class ProfileError(Exception):
     ) -> None:
         super().__init__(message)
         self.message = message
-        self.line = line
-        self.column = column
+        self.line = self._validate_line(line)
+        self.column = column if isinstance(column, str) else None
         self.code = code
 
     def __str__(self) -> str:
