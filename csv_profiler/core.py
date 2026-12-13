@@ -138,6 +138,7 @@ def profile_stream(
     delimiter: str = DEFAULT_DELIMITER,
     missing_values: Iterable[str] = (),
     strict_numeric: bool = False,
+    row_validator: Optional[Callable[[Sequence[str], Optional[int]], None]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Profile a CSV text stream row by row with constant row memory."""
     profiler = StreamingProfiler(
