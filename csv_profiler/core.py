@@ -118,7 +118,8 @@ def profile_columns(
     profiler = StreamingProfiler(
         missing_values=missing_values, strict_numeric=strict_numeric
     )
-    profiler.set_columns(columns.keys())
+    names = list(columns.keys())
+    profiler.set_columns(names)
     lengths = [len(values) for values in columns.values()]
     if lengths and len(set(lengths)) > 1:
         raise ProfileError(
