@@ -1,4 +1,20 @@
-"""Streaming orchestration layer tying CSV reading and statistics together."""
+"""Four-stage streaming aggregation pipeline for :mod:`csv_profiler`.
+
+The pipeline is deliberately split into four small stages:
+
+1. **Header parsing** (``_parse_header``): validate the delimiter and register
+   ordered column names and their row positions.
+2. **Row validation** (``_validate_row``): check row width/shape before any
+   accumulator sees the cells, so structural errors carry line context.
+3. **Accumulator dispatch** (``_dispatch_row``): feed each cell to its column
+   accumulator one row at a time without retaining row data.
+4. **Result assembly** (``_assemble_report``): verify cross-column invariants
+   and build the final plain-dict report.
+
+Only the current row and the per-column accumulators are live at any point;
+see :class:`csv_profiler.stats.ColumnAccumulator` for the distinct-value memory
+characteristics.
+"""
 
 from __future__ import annotations
 
