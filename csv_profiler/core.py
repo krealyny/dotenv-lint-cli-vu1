@@ -170,6 +170,7 @@ def profile_csv_text(
         delimiter=delimiter,
         missing_values=missing_values,
         strict_numeric=strict_numeric,
+        row_validator=row_validator,
     )
 
 
