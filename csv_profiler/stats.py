@@ -113,7 +113,14 @@ class ColumnAccumulator:
         )
 
     def add(self, value: str, *, line: Optional[int] = None) -> None:
-        """Incorporate one stripped-or-raw cell value into the statistics."""
+        """Incorporate one cell value into all incremental statistics."""
+        if not isinstance(value, str):
+            raise ProfileError(
+                f"cell value must be a string, got {type(value).__name__}",
+                line=line,
+                column=self.name,
+                code="invalid_cell",
+            )
         stripped = value.strip()
         self.count += 1
         if stripped.lower() in self.missing_values:
