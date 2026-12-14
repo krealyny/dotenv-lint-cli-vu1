@@ -1,4 +1,4 @@
-"""Streaming column-level statistics computation for :mod:`csv_profiler`."""
+"""Incremental column-level statistics computation for :mod:`csv_profiler`."""
 
 from __future__ import annotations
 
