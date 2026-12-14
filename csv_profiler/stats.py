@@ -47,7 +47,7 @@ def normalize_missing_values(values: Iterable[str] = ()) -> frozenset[str]:
 
 
 class ColumnAccumulator:
-    """Constant-memory accumulator for one CSV column.
+    """Incremental accumulator for one column of a CSV stream.
 
     Only counts, distinct values, numeric extremes and a compensated running
     sum are retained, so arbitrarily long columns can be profiled without
