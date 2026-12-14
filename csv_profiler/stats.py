@@ -21,6 +21,11 @@ def _as_finite_float(value: str) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def _normalize_float(value: float) -> float:
+    """Canonicalize -0.0 to 0.0 for stable text and JSON output."""
+    return 0.0 if value == 0.0 else value
+
+
 def normalize_missing_values(values: Iterable[str] = ()) -> frozenset[str]:
     """Return normalized (stripped, lowercased) missing-value tokens.
 
