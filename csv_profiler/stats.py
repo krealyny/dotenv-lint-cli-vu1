@@ -35,6 +35,11 @@ def normalize_missing_values(values: Iterable[str] = ()) -> frozenset[str]:
     """
     tokens = {""}
     for value in values:
+        if not isinstance(value, str):
+            raise ProfileError(
+                f"missing-value token must be a string, got {type(value).__name__}",
+                code="invalid_missing_value",
+            )
         token = value.strip().lower()
         if token:
             tokens.add(token)
