@@ -30,7 +30,8 @@ def normalize_missing_values(values: Iterable[str] = ()) -> frozenset[str]:
     """Return normalized (stripped, lowercased) missing-value tokens.
 
     The empty string is always considered missing; custom tokens are compared
-    case-insensitively against stripped cell values.
+    case-insensitively against stripped cell values. Non-string tokens are
+    rejected with a structured :class:`ProfileError`.
     """
     tokens = {""}
     for value in values:
