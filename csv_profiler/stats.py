@@ -49,9 +49,13 @@ def normalize_missing_values(values: Iterable[str] = ()) -> frozenset[str]:
 class ColumnAccumulator:
     """Incremental accumulator for one column of a CSV stream.
 
-    Only counts, distinct values, numeric extremes and a compensated running
-    sum are retained, so arbitrarily long columns can be profiled without
-    loading all of their values into memory.
+    Each cell updates four groups of state: ``count``/``missing`` counters, the
+    ``unique`` set of distinct non-missing stripped values, numeric extremes
+    ``min``/``max``, and a Neumaier-compensated running sum for ``mean``. No
+    list of row values is retained, but ``unique`` grows with the number of
+    *distinct* non-missing values in the column: memory is O(distinct values),
+    not O(1) and not O(rows). High-cardinality columns therefore dominate the
+    memory footprint of a streaming profile.
     """
 
     __slots__ = (
