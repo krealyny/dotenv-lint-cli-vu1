@@ -93,6 +93,25 @@ class ColumnAccumulator:
         self._sum = 0.0
         self._compensation = 0.0
 
+    @property
+    def distinct_count(self) -> int:
+        """Number of distinct non-missing values observed so far."""
+        return len(self.unique)
+
+    @property
+    def is_numeric(self) -> bool:
+        """Whether numeric statistics are still trustworthy for this column."""
+        return self.numeric and self.numeric_count > 0
+
+    @property
+    def mean(self) -> Optional[float]:
+        """Compensated running mean rounded to ``MEAN_PRECISION`` decimals."""
+        if not self.is_numeric:
+            return None
+        return _normalize_float(
+            round((self._sum + self._compensation) / self.numeric_count, MEAN_PRECISION)
+        )
+
     def add(self, value: str, *, line: Optional[int] = None) -> None:
         """Incorporate one stripped-or-raw cell value into the statistics."""
         stripped = value.strip()
