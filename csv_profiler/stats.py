@@ -132,6 +132,8 @@ class ColumnAccumulator:
         if number is None:
             self._reject_or_disable_numeric(stripped, line=line)
             return
+        if self.numeric:
+            self._observe_numeric(number)
 
         if not self.numeric:
             return
