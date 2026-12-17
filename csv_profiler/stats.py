@@ -190,7 +190,13 @@ class ColumnAccumulator:
 
 
 class StreamingProfiler:
-    """Accumulate statistics for a table fed one row at a time."""
+    """Accumulate statistics for a table fed one row at a time.
+
+    Column accumulators are created by ``set_columns`` in header order and
+    updated through ``add_row`` (streaming) or ``add_value`` (single cells).
+    ``report`` checks that all columns saw the same number of cells before
+    assembling the final mapping.
+    """
 
     def __init__(
         self,
