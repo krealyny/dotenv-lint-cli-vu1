@@ -122,9 +122,9 @@ class ColumnAccumulator:
                 code="invalid_cell",
             )
         stripped = value.strip()
-        self.count += 1
-        if stripped.lower() in self.missing_values:
-            self.missing += 1
+        self._observe_count()
+        if self._is_missing(stripped):
+            self._observe_missing()
             return
 
         self.unique.add(stripped)
