@@ -181,13 +181,11 @@ class ColumnAccumulator:
             "missing": self.missing,
             "unique": self.distinct_count,
         }
-        if self.numeric and self.min is not None and self.max is not None:
-            info["min"] = self.min
-            info["max"] = self.max
-            info["mean"] = round(
-                (self._sum + self._compensation) / self.numeric_count,
-                MEAN_PRECISION,
-            )
+        if self.is_numeric:
+            assert self.min is not None and self.max is not None
+            info["min"] = _normalize_float(self.min)
+            info["max"] = _normalize_float(self.max)
+            info["mean"] = self.mean
         return info
 
 
