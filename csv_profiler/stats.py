@@ -229,6 +229,11 @@ class StreamingProfiler:
     def set_columns(self, names: Iterable[str]) -> None:
         """Register header column names in output order."""
         for name in names:
+            if not isinstance(name, str) or not name:
+                raise ProfileError(
+                    "column name must be a non-empty string",
+                    code="invalid_column",
+                )
             self._get(name)
 
     def add_value(self, name: str, value: str, *, line: Optional[int] = None) -> None:
