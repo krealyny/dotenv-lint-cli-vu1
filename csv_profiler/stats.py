@@ -179,7 +179,7 @@ class ColumnAccumulator:
         info: Dict[str, Any] = {
             "count": self.count,
             "missing": self.missing,
-            "unique": len(self.unique),
+            "unique": self.distinct_count,
         }
         if self.numeric and self.min is not None and self.max is not None:
             info["min"] = self.min
