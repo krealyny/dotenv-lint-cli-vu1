@@ -251,6 +251,13 @@ class StreamingProfiler:
         mapping = positions if positions is not None else {name: i for i, name in enumerate(self._order)}
         for name in self._order:
             index = mapping.get(name)
+            if index is not None and (not isinstance(index, int) or isinstance(index, bool) or index < 0):
+                raise ProfileError(
+                    f"invalid column position {index!r}",
+                    line=line,
+                    column=name,
+                    code="invalid_position",
+                )
             value = row[index] if index is not None and index < len(row) else ""
             self._columns[name].add(value, line=line)
 
