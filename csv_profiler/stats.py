@@ -127,7 +127,7 @@ class ColumnAccumulator:
             self._observe_missing()
             return
 
-        self.unique.add(stripped)
+        self._observe_distinct(stripped)
         number = _as_finite_float(stripped)
         if number is None:
             if self.strict_numeric:
