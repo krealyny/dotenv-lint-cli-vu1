@@ -262,7 +262,17 @@ class StreamingProfiler:
             self._columns[name].add(value, line=line)
 
     def report(self) -> Dict[str, Dict[str, Any]]:
-        """Return the per-column statistics report."""
+        """Validate cross-column invariants and return the statistics report."""
+        if self._order:
+            expected = self._columns[self._order[0]].count
+            for name in self._order[1:]:
+                count = self._columns[name].count
+                if count != expected:
+                    raise ProfileError(
+                        f"column has {count} values, expected {expected}",
+                        column=name,
+                        code="column_count_mismatch",
+                    )
         return {name: self._columns[name].to_dict() for name in self._order}
 
 
