@@ -26,6 +26,8 @@ from csv_profiler import (
     profile_stream,
     run_cli,
 )
+from csv_profiler.core import _ProfilePipeline, _run_pipeline
+from csv_profiler.stats import ColumnAccumulator
 from profiler import profile_csv_text as legacy_profile_csv_text
 
 
