@@ -130,14 +130,7 @@ class ColumnAccumulator:
         self._observe_distinct(stripped)
         number = _as_finite_float(stripped)
         if number is None:
-            if self.strict_numeric:
-                raise ProfileError(
-                    f"non-numeric value {stripped!r} in strict-numeric mode",
-                    line=line,
-                    column=self.name,
-                    code="strict_numeric",
-                )
-            self.numeric = False
+            self._reject_or_disable_numeric(stripped, line=line)
             return
 
         if not self.numeric:
