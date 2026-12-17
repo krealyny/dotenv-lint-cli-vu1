@@ -141,6 +141,25 @@ class ColumnAccumulator:
     def _is_missing(self, stripped: str) -> bool:
         return stripped.lower() in self.missing_values
 
+    def _observe_missing(self) -> None:
+        self.missing += 1
+
+    def _observe_distinct(self, stripped: str) -> None:
+        self.unique.add(stripped)
+
+    def _reject_or_disable_numeric(self, stripped: str, *, line: Optional[int]) -> None:
+        if self.strict_numeric:
+            raise ProfileError(
+                f"non-numeric value {stripped!r} in strict-numeric mode",
+                line=line,
+                column=self.name,
+                code="strict_numeric",
+            )
+        # Once any non-missing cell is non-numeric, numeric stats are omitted
+        # entirely rather than describing only an accidental numeric prefix.
+        self.numeric = False
+
+    def _observe_numeric(self, number: float) -> None:
         # Neumaier compensated summation keeps the running mean accurate
         # without retaining every numeric value.
         total = self._sum + number
