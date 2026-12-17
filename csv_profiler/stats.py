@@ -209,6 +209,11 @@ class StreamingProfiler:
         self._columns: Dict[str, ColumnAccumulator] = {}
         self._order: List[str] = []
 
+    @property
+    def columns(self) -> tuple[str, ...]:
+        """Registered column names in report order."""
+        return tuple(self._order)
+
     def _get(self, name: str) -> ColumnAccumulator:
         acc = self._columns.get(name)
         if acc is None:
