@@ -135,8 +135,11 @@ class ColumnAccumulator:
         if self.numeric:
             self._observe_numeric(number)
 
-        if not self.numeric:
-            return
+    def _observe_count(self) -> None:
+        self.count += 1
+
+    def _is_missing(self, stripped: str) -> bool:
+        return stripped.lower() in self.missing_values
 
         # Neumaier compensated summation keeps the running mean accurate
         # without retaining every numeric value.
