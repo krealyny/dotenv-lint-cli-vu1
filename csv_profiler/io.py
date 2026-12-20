@@ -4,9 +4,42 @@ from __future__ import annotations
 
 import csv
 import io
-from typing import Dict, List
+from typing import Dict, Iterable, Iterator, List, Sequence, TextIO
+
+from .errors import ProfileError
+from .stats import DEFAULT_MISSING_VALUES, normalize_missing_values
 
 DEFAULT_ENCODING = "utf-8"
+DEFAULT_DELIMITER = ","
+
+
+def validate_delimiter(delimiter: str) -> str:
+    """Validate a single-character CSV delimiter."""
+    if not isinstance(delimiter, str) or len(delimiter) != 1 or delimiter in "\r\n":
+        raise ProfileError(
+            "delimiter must be a single character other than newline",
+            code="invalid_delimiter",
+        )
+    return delimiter
+
+
+class StreamingCsvReader:
+    """Read a CSV stream one row at a time without materializing the file.
+
+    ``read_header`` returns the ordered, non-empty header names and populates
+    ``positions`` (header name -> row index). Iterating the reader yields
+    ``(line_number, row)`` pairs where ``line_number`` is the 1-based physical
+    line number reported by :class:`csv.reader`.
+    """
+
+    def __init__(self, stream: TextIO, *, delimiter: str = DEFAULT_DELIMITER) -> None:
+        self.delimiter = validate_delimiter(delimiter)
+        self.stream = stream
+        self.reader = csv.reader(stream, delimiter=self.delimiter)
+        self.positions: Dict[str, int] = {}
+        self.columns: List[str] = []
+        self.header_line: int = 0
+        self._header_read = False
 
 
 def parse_csv_text(text: str) -> Dict[str, List[str]]:
