@@ -80,7 +80,33 @@ def profile_csv_text(
 
 
 def profile_csv_path(
-    path: str, encoding: str = DEFAULT_ENCODING
+    path: str,
+    encoding: str = DEFAULT_ENCODING,
+    *,
+    delimiter: str = DEFAULT_DELIMITER,
+    missing_values: Iterable[str] = (),
+    strict_numeric: bool = False,
 ) -> Dict[str, Dict[str, Any]]:
-    """Profile a CSV file on disk and return a per-column statistics report."""
-    return profile_columns(read_csv_path(path, encoding=encoding))
+    """Profile a CSV file on disk by streaming rows without loading the file."""
+    validate_delimiter(delimiter)
+    with open(path, "r", encoding=encoding, newline="") as handle:
+        return profile_stream(
+            handle,
+            delimiter=delimiter,
+            missing_values=missing_values,
+            strict_numeric=strict_numeric,
+        )
+
+
+__all__ = [
+    "DEFAULT_MISSING_VALUES",
+    "StreamingProfiler",
+    "compute_column_stats",
+    "normalize_missing_values",
+    "parse_csv_text",
+    "profile_columns",
+    "profile_csv_path",
+    "profile_csv_text",
+    "profile_stream",
+    "read_csv_path",
+]
