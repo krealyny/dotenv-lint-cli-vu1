@@ -1,4 +1,4 @@
-"""Orchestration layer tying CSV reading and statistics together."""
+"""Streaming orchestration layer tying CSV reading and statistics together."""
 
 from __future__ import annotations
 

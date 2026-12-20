@@ -50,6 +50,7 @@ __all__ = [
     "profile_columns",
     "profile_csv_path",
     "profile_csv_text",
+    "profile_stream",
     "read_csv_path",
     "run_cli",
 ]
