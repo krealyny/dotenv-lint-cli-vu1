@@ -25,9 +25,9 @@ from .errors import ProfileError
 from .io import (
     DEFAULT_DELIMITER,
     DEFAULT_ENCODING,
+    DEFAULT_DELIMITER,
+    DEFAULT_ENCODING,
     StreamingCsvReader,
-    parse_csv_text,
-    read_csv_path,
     validate_delimiter,
 )
 from .stats import (
