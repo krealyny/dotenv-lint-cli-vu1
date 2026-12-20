@@ -4,15 +4,21 @@ Public API:
     * :func:`profile_csv_text` / :func:`profile_csv_path` / :func:`profile_stream`
     * :func:`profile_columns` / :func:`compute_column_stats`
     * :func:`parse_csv_text` / :func:`read_csv_path`
-    * :func:`compute_column_stats`
-    * :func:`format_report` / :func:`run_cli` / :func:`main`
+    * :func:`format_report` / :func:`format_error` / :func:`run_cli` / :func:`main`
+    * :class:`ProfileError` / :class:`StreamingProfiler`
 """
 
 from __future__ import annotations
 
-from .cli import build_parser, format_report, main, run_cli
-from .core import profile_columns, profile_csv_path, profile_csv_text
-from .io import DEFAULT_ENCODING, parse_csv_text, read_csv_path
+from .cli import build_parser, format_error, format_report, main, run_cli
+from .core import (
+    profile_columns,
+    profile_csv_path,
+    profile_csv_text,
+    profile_stream,
+)
+from .errors import ProfileError
+from .io import DEFAULT_DELIMITER, DEFAULT_ENCODING, parse_csv_text, read_csv_path
 from .stats import (
     BASE_STAT_KEYS,
     MEAN_PRECISION,
