@@ -27,10 +27,13 @@ from .stats import (
     ColumnAccumulator,
     StreamingProfiler,
     compute_column_stats,
+    normalize_missing_values,
 )
 
 __all__ = [
     "BASE_STAT_KEYS",
+    "ColumnAccumulator",
+    "DEFAULT_DELIMITER",
     "DEFAULT_ENCODING",
     "MEAN_PRECISION",
     "NUMERIC_STAT_KEYS",
