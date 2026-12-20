@@ -170,12 +170,17 @@ def parse_csv_text(
     """
     del missing_values, strict_numeric
     columns: Dict[str, List[str]] = {}
-    table = StreamingCsvReader(io.StringIO(text.strip()), delimiter=delimiter)
-    for name in table.read_header():
+    reader = StreamingCsvReader(
+        io.StringIO(text.strip()), delimiter=delimiter, has_header=has_header
+    )
+    for name in reader.read_header():
         columns[name] = []
-    for _line, positions, row in iter_csv_rows(
-        io.StringIO(text.strip()), delimiter=delimiter
-    ):
+    positions = reader.positions
+    for _line, row in reader:
+        if not positions:
+            for name in reader.assign_positional_columns(len(row)):
+                columns[name] = []
+            positions = reader.positions
         for name, index in positions.items():
             columns[name].append((row[index] if index < len(row) else "").strip())
     return columns
