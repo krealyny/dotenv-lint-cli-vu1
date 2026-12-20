@@ -101,6 +101,9 @@ def format_report(
             f"unsupported output format {output_format!r}; choose 'text' or 'json'",
             code="invalid_format",
         )
+    if output_format == "json":
+        payload = {column: _ordered_column(info) for column, info in report.items()}
+        return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     if not report:
         return ""
     include_numeric = any(
