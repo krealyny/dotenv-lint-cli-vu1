@@ -24,6 +24,32 @@ def validate_delimiter(delimiter: str) -> str:
     return delimiter
 
 
+def validate_encoding(encoding: str) -> str:
+    """Validate an encoding name against the Python codec registry.
+
+    Unknown encodings are reported as a structured :class:`ProfileError` with
+    code ``invalid_encoding`` before any file is opened.
+    """
+    if not isinstance(encoding, str) or not encoding.strip():
+        raise ProfileError(
+            f"invalid encoding {encoding!r}: expected a non-empty codec name",
+            code="invalid_encoding",
+        )
+    try:
+        codec_info = codecs_lookup(encoding)
+    except LookupError as exc:
+        raise ProfileError(
+            f"invalid encoding {encoding!r}: unknown codec",
+            code="invalid_encoding",
+        ) from exc
+    return codec_info.name
+
+
+def codecs_lookup(encoding: str):
+    """Look up a codec via :func:`codecs.lookup`."""
+    return codecs.lookup(encoding)
+
+
 class StreamingCsvReader:
     """Read a CSV stream one row at a time without materializing the file.
 
@@ -31,6 +57,10 @@ class StreamingCsvReader:
     ``positions`` (header name -> row index). Iterating the reader yields
     ``(line_number, row)`` pairs where ``line_number`` is the 1-based physical
     line number reported by :class:`csv.reader`.
+
+    With ``has_header=False`` no row is consumed; the first data row supplies
+    positional column names (``field_1``, ``field_2``, ...) via
+    :meth:`assign_positional_columns`.
     """
 
     def __init__(self, stream: TextIO, *, delimiter: str = DEFAULT_DELIMITER) -> None:
