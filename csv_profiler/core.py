@@ -63,9 +63,20 @@ def profile_stream(
     return profiler.report()
 
 
-def profile_csv_text(text: str) -> Dict[str, Dict[str, Any]]:
+def profile_csv_text(
+    text: str,
+    *,
+    delimiter: str = DEFAULT_DELIMITER,
+    missing_values: Iterable[str] = (),
+    strict_numeric: bool = False,
+) -> Dict[str, Dict[str, Any]]:
     """Profile CSV text and return a per-column statistics report."""
-    return profile_columns(parse_csv_text(text))
+    return profile_stream(
+        io.StringIO(text.strip()),
+        delimiter=delimiter,
+        missing_values=missing_values,
+        strict_numeric=strict_numeric,
+    )
 
 
 def profile_csv_path(
