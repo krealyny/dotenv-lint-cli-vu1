@@ -113,6 +113,17 @@ class StreamingCsvReader:
             self.columns.append(name)
         return self.columns
 
+    def assign_positional_columns(self, width: int) -> List[str]:
+        """Register ``field_1`` .. ``field_N`` names for headerless input."""
+        if self.has_header:
+            return self.columns
+        if width < 0:
+            raise ProfileError("row width must be non-negative", code="invalid_row")
+        if not self.columns:
+            self.columns = [f"field_{index + 1}" for index in range(width)]
+            self.positions = {name: index for index, name in enumerate(self.columns)}
+        return self.columns
+
     def __iter__(self) -> Iterator[tuple[int, List[str]]]:
         if not self._header_read:
             self.read_header()
@@ -146,6 +157,7 @@ def parse_csv_text(
     delimiter: str = DEFAULT_DELIMITER,
     missing_values: Iterable[str] = (),
     strict_numeric: bool = False,
+    has_header: bool = True,
 ) -> Dict[str, List[str]]:
     """Parse CSV text into a mapping of column name to stripped cell values.
 
