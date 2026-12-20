@@ -41,8 +41,72 @@ class StreamingCsvReader:
         self.header_line: int = 0
         self._header_read = False
 
+    def read_header(self) -> List[str]:
+        """Read and validate the CSV header row."""
+        if self._header_read:
+            return self.columns
+        self._header_read = True
+        try:
+            row = next(self.reader, None)
+            self.header_line = self.reader.line_num
+        except csv.Error as exc:
+            raise ProfileError(
+                f"invalid CSV syntax: {exc}",
+                line=self.reader.line_num or None,
+                code="csv_syntax",
+            ) from exc
+        if row is None:
+            return self.columns
 
-def parse_csv_text(text: str) -> Dict[str, List[str]]:
+        for index, raw_name in enumerate(row):
+            name = raw_name.strip()
+            if not name:
+                continue
+            if name in self.positions:
+                raise ProfileError(
+                    f"duplicate column name {name!r}",
+                    line=self.header_line,
+                    column=name,
+                    code="duplicate_column",
+                )
+            self.positions[name] = index
+            self.columns.append(name)
+        return self.columns
+
+    def __iter__(self) -> Iterator[tuple[int, List[str]]]:
+        if not self._header_read:
+            self.read_header()
+        while True:
+            try:
+                row = next(self.reader, None)
+            except csv.Error as exc:
+                raise ProfileError(
+                    f"invalid CSV syntax: {exc}",
+                    line=self.reader.line_num or None,
+                    code="csv_syntax",
+                ) from exc
+            if row is None:
+                return
+            yield self.reader.line_num, row
+
+
+def iter_csv_rows(
+    stream: TextIO, *, delimiter: str = DEFAULT_DELIMITER
+) -> Iterator[tuple[int, Dict[str, int], Sequence[str]]]:
+    """Yield ``(line_number, positions, row)`` for each data row in ``stream``."""
+    table = StreamingCsvReader(stream, delimiter=delimiter)
+    table.read_header()
+    for line, row in table:
+        yield line, table.positions, row
+
+
+def parse_csv_text(
+    text: str,
+    *,
+    delimiter: str = DEFAULT_DELIMITER,
+    missing_values: Iterable[str] = (),
+    strict_numeric: bool = False,
+) -> Dict[str, List[str]]:
     """Parse CSV text into a mapping of column name to stripped cell values.
 
     Leading and trailing whitespace around the whole input is ignored, matching
