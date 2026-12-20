@@ -192,19 +192,18 @@ def profile_stream(
     has_header: bool = True,
     columns: Optional[Sequence[str]] = None,
 ) -> Dict[str, Dict[str, Any]]:
-    """Profile a CSV text stream row by row with constant row memory."""
+    """Profile a CSV text stream row by row with constant row memory.
+
+    ``has_header=False`` treats every row as data and names columns
+    ``field_1``, ``field_2``, ... from the first row's width. ``columns``
+    restricts the report to the given names in the given order.
+    """
+    requested = normalize_column_selection(columns)
     profiler = StreamingProfiler(
         missing_values=missing_values, strict_numeric=strict_numeric
     )
-    table = StreamingCsvReader(stream, delimiter=delimiter)
-    columns = table.read_header()
-    rows = ((line, row) for line, row in table)
-    return _run_pipeline(
-        profiler,
-        rows,
-        columns=columns,
-        positions=table.positions,
-        row_validator=row_validator,
+    table = StreamingCsvReader(
+        stream, delimiter=delimiter, has_header=has_header
     )
 
 
