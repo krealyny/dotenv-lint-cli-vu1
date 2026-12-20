@@ -29,13 +29,9 @@ from .io import (
     DEFAULT_ENCODING,
     StreamingCsvReader,
     validate_delimiter,
+    validate_encoding,
 )
-from .stats import (
-    DEFAULT_MISSING_VALUES,
-    StreamingProfiler,
-    compute_column_stats,
-    normalize_missing_values,
-)
+from .stats import StreamingProfiler, normalize_missing_values
 
 
 class _ProfilePipeline:
