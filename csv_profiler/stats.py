@@ -10,6 +10,7 @@ from .errors import ProfileError
 BASE_STAT_KEYS = ("count", "missing", "unique")
 NUMERIC_STAT_KEYS = ("min", "max", "mean")
 MEAN_PRECISION = 4
+DEFAULT_MISSING_VALUES = frozenset({""})
 
 
 def _as_finite_float(value: str) -> float | None:
@@ -20,8 +21,22 @@ def _as_finite_float(value: str) -> float | None:
     return number if math.isfinite(number) else None
 
 
-def compute_column_stats(values: Sequence[str]) -> Dict[str, Any]:
-    """Summarize one column of stripped cell values.
+def normalize_missing_values(values: Iterable[str] = ()) -> frozenset[str]:
+    """Return normalized (stripped, lowercased) missing-value tokens.
+
+    The empty string is always considered missing; custom tokens are compared
+    case-insensitively against stripped cell values.
+    """
+    tokens = {""}
+    for value in values:
+        token = value.strip().lower()
+        if token:
+            tokens.add(token)
+    return frozenset(tokens)
+
+
+class ColumnAccumulator:
+    """Constant-memory accumulator for one CSV column.
 
     ``count`` is the number of data rows, ``missing`` the number of empty
     strings, and ``unique`` the number of distinct non-empty values. When every
