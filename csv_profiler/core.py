@@ -243,6 +243,8 @@ def profile_csv_text(
         missing_values=missing_values,
         strict_numeric=strict_numeric,
         row_validator=row_validator,
+        has_header=has_header,
+        columns=columns,
     )
 
 
@@ -254,6 +256,8 @@ def profile_csv_path(
     missing_values: Iterable[str] = (),
     strict_numeric: bool = False,
     row_validator: Optional[Callable[[Sequence[str], Optional[int]], None]] = None,
+    has_header: bool = True,
+    columns: Optional[Sequence[str]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Profile a CSV file on disk by streaming rows without loading the file."""
     validate_delimiter(delimiter)
