@@ -104,6 +104,60 @@ def _run_pipeline(
     return pipeline.assemble_report()
 
 
+def normalize_column_selection(
+    columns: Optional[Sequence[str]],
+) -> Optional[list[str]]:
+    """Normalize an optional column selection, rejecting duplicates."""
+    if columns is None:
+        return None
+    if isinstance(columns, str):
+        raise ProfileError(
+            "column selection must be a sequence of names, not a string",
+            code="invalid_columns",
+        )
+    selected: list[str] = []
+    seen: set[str] = set()
+    for name in columns:
+        if not isinstance(name, str) or not name:
+            raise ProfileError(
+                "column name must be a non-empty string",
+                code="invalid_columns",
+            )
+        if name in seen:
+            raise ProfileError(
+                f"duplicate column {name!r} in column selection",
+                code="invalid_columns",
+            )
+        seen.add(name)
+        selected.append(name)
+    return selected
+
+
+def select_columns(
+    requested: Optional[Sequence[str]], available: Sequence[str]
+) -> list[str]:
+    """Validate requested column names against ``available`` in requested order."""
+    names = normalize_column_selection(requested)
+    if names is None:
+        return list(available)
+    known = set(available)
+    unknown = [name for name in names if name not in known]
+    if unknown:
+        listed = ", ".join(repr(name) for name in unknown)
+        hint = ""
+        if not available:
+            hint = "; use --no-header to name columns field_1, field_2, ..."
+        elif available and available[0].startswith("field_"):
+            hint = f"; available headerless columns include {', '.join(repr(n) for n in available)}"
+        else:
+            hint = f"; available columns: {', '.join(repr(n) for n in available)}"
+        raise ProfileError(
+            f"unknown column(s) {listed}{hint}",
+            code="invalid_columns",
+        )
+    return names
+
+
 def profile_columns(
     columns: Mapping[str, Sequence[str]],
     *,
@@ -135,6 +189,8 @@ def profile_stream(
     missing_values: Iterable[str] = (),
     strict_numeric: bool = False,
     row_validator: Optional[Callable[[Sequence[str], Optional[int]], None]] = None,
+    has_header: bool = True,
+    columns: Optional[Sequence[str]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Profile a CSV text stream row by row with constant row memory."""
     profiler = StreamingProfiler(
