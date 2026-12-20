@@ -1,4 +1,4 @@
-"""CSV input parsing helpers for :mod:`csv_profiler`."""
+"""Streaming CSV input parsing helpers for :mod:`csv_profiler`."""
 
 from __future__ import annotations
 
