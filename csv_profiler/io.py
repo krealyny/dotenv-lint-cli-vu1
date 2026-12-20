@@ -63,10 +63,17 @@ class StreamingCsvReader:
     :meth:`assign_positional_columns`.
     """
 
-    def __init__(self, stream: TextIO, *, delimiter: str = DEFAULT_DELIMITER) -> None:
+    def __init__(
+        self,
+        stream: TextIO,
+        *,
+        delimiter: str = DEFAULT_DELIMITER,
+        has_header: bool = True,
+    ) -> None:
         self.delimiter = validate_delimiter(delimiter)
         self.stream = stream
         self.reader = csv.reader(stream, delimiter=self.delimiter)
+        self.has_header = has_header
         self.positions: Dict[str, int] = {}
         self.columns: List[str] = []
         self.header_line: int = 0
