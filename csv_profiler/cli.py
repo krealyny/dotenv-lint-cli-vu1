@@ -77,13 +77,26 @@ class _VersionAction(argparse.Action):
         parser.exit()
 
 
+def _ordered_error(error: ProfileError) -> dict[str, object]:
+    """Return error fields in a deterministic JSON key order."""
+    detail = error.to_dict()
+    return {key: detail[key] for key in ERROR_DETAIL_ORDER if key in detail}
+
+
+def _ordered_column(report: Mapping[str, Any]) -> dict[str, Any]:
+    """Return one column's stats in the canonical report field order."""
+    return {
+        key: report[key]
+        for key in (*BASE_STAT_KEYS, *NUMERIC_STAT_KEYS)
+        if key in report
+    }
+
+
 def format_report(
     report: Mapping[str, Mapping[str, Any]], *, output_format: str = DEFAULT_FORMAT
 ) -> str:
-    """Render a profiling report as CSV (``text``) or JSON (``json``)."""
-    if output_format == "json":
-        return json.dumps(report, indent=2, ensure_ascii=False) + "\n"
-    if output_format != "text":
+    """Render a profiling report with a stable field order as CSV text or JSON."""
+    if output_format not in OUTPUT_FORMATS:
         raise ProfileError(
             f"unsupported output format {output_format!r}; choose 'text' or 'json'",
             code="invalid_format",
