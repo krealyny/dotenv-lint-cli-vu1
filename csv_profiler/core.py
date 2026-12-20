@@ -22,12 +22,45 @@ from .stats import (
 )
 
 
-def profile_columns(columns: Mapping[str, Sequence[str]]) -> Dict[str, Dict[str, Any]]:
+def profile_columns(
+    columns: Mapping[str, Sequence[str]],
+    *,
+    missing_values: Iterable[str] = (),
+    strict_numeric: bool = False,
+) -> Dict[str, Dict[str, Any]]:
     """Compute a per-column report from already-parsed column data."""
-    return {
-        field: compute_column_stats(values)
-        for field, values in columns.items()
-    }
+    profiler = StreamingProfiler(
+        missing_values=missing_values, strict_numeric=strict_numeric
+    )
+    profiler.set_columns(columns.keys())
+    lengths = [len(values) for values in columns.values()]
+    if lengths and len(set(lengths)) > 1:
+        raise ProfileError(
+            "column sequences must all have the same length",
+            code="ragged_columns",
+        )
+    for row_index in range(lengths[0] if lengths else 0):
+        for name, values in columns.items():
+            profiler.add_value(name, values[row_index], line=row_index + 2)
+    return profiler.report()
+
+
+def profile_stream(
+    stream: TextIO,
+    *,
+    delimiter: str = DEFAULT_DELIMITER,
+    missing_values: Iterable[str] = (),
+    strict_numeric: bool = False,
+) -> Dict[str, Dict[str, Any]]:
+    """Profile a CSV text stream row by row with constant row memory."""
+    profiler = StreamingProfiler(
+        missing_values=missing_values, strict_numeric=strict_numeric
+    )
+    table = StreamingCsvReader(stream, delimiter=delimiter)
+    profiler.set_columns(table.read_header())
+    for line, row in table:
+        profiler.add_row(row, positions=table.positions, line=line)
+    return profiler.report()
 
 
 def profile_csv_text(text: str) -> Dict[str, Dict[str, Any]]:
