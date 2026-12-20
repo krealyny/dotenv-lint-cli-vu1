@@ -285,4 +285,5 @@ __all__ = [
     "profile_csv_text",
     "profile_stream",
     "read_csv_path",
+    "select_columns",
 ]

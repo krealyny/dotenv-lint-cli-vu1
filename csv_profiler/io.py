@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import codecs
 import csv
 import io
 from typing import Dict, Iterable, Iterator, List, Sequence, TextIO
