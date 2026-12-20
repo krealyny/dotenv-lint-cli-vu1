@@ -110,15 +110,22 @@ def parse_csv_text(
     """Parse CSV text into a mapping of column name to stripped cell values.
 
     Leading and trailing whitespace around the whole input is ignored, matching
-    the historical ``profiler.profile_csv_text`` behavior. Header names are kept
-    verbatim; unnamed columns (from empty header cells) are skipped.
+    the historical ``profiler.profile_csv_text`` behavior. Empty header cells
+    are skipped; short rows are padded with empty strings and extra fields are
+    ignored. ``missing_values`` and ``strict_numeric`` are accepted for API
+    parity with the streaming profiler; strict validation of numeric cells is
+    performed by the statistics layer.
     """
-    reader = csv.DictReader(io.StringIO(text.strip()))
-    fieldnames = [field for field in (reader.fieldnames or []) if field is not None]
-    columns: Dict[str, List[str]] = {field: [] for field in fieldnames}
-    for row in reader:
-        for field in fieldnames:
-            columns[field].append((row.get(field) or "").strip())
+    del missing_values, strict_numeric
+    columns: Dict[str, List[str]] = {}
+    table = StreamingCsvReader(io.StringIO(text.strip()), delimiter=delimiter)
+    for name in table.read_header():
+        columns[name] = []
+    for _line, positions, row in iter_csv_rows(
+        io.StringIO(text.strip()), delimiter=delimiter
+    ):
+        for name, index in positions.items():
+            columns[name].append((row[index] if index < len(row) else "").strip())
     return columns
 
 
