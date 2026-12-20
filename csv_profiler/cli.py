@@ -2,6 +2,14 @@
 
 This module owns the single CLI call chain used by ``python profiler.py``,
 ``python -m csv_profiler``, and ``python -m csv_profiler.cli``.
+
+Output contract:
+    * stdout carries only the report: CSV text with header ``column,count,
+      missing,unique[,min,max,mean]`` or a JSON object keyed by column name.
+    * stderr carries only errors: ``error: ...`` in text mode or
+      ``{"ok": false, "error": {"code", "message", ...}}`` in JSON mode.
+    * exit status is 0 on success, 1 for input/validation failures, and 2 for
+      invalid CLI arguments.
 """
 
 from __future__ import annotations

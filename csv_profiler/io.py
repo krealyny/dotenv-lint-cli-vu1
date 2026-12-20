@@ -207,4 +207,5 @@ def read_csv_path(
             delimiter=delimiter,
             missing_values=missing_values,
             strict_numeric=strict_numeric,
+            has_header=has_header,
         )
