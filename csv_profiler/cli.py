@@ -24,10 +24,37 @@ from typing import Any, Mapping, Optional, Sequence, TextIO
 from . import __version__
 from .core import profile_csv_path, profile_stream
 from .errors import ProfileError
-from .io import DEFAULT_DELIMITER, DEFAULT_ENCODING, validate_delimiter
+from .io import (
+    DEFAULT_DELIMITER,
+    DEFAULT_ENCODING,
+    validate_delimiter,
+    validate_encoding,
+)
 from .stats import BASE_STAT_KEYS, NUMERIC_STAT_KEYS
 
 DEFAULT_FORMAT = "text"
+OUTPUT_FORMATS = ("text", "json")
+REPORT_FIELD_ORDER = ("column", *BASE_STAT_KEYS, *NUMERIC_STAT_KEYS)
+ERROR_DETAIL_ORDER = ("code", "message", "line", "column")
+DEFAULT_HAS_HEADER = True
+
+EXIT_OK = 0
+EXIT_ERROR = 1
+EXIT_USAGE = 2
+
+
+class ArgumentError(ProfileError):
+    """Raised by the CLI parser instead of calling ``sys.exit`` directly."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, code="invalid_arguments")
+
+
+class _Parser(argparse.ArgumentParser):
+    """Argument parser routing usage errors through the structured error path."""
+
+    def error(self, message: str) -> None:
+        raise ArgumentError(f"{message}; see --help for usage")
 
 
 class _VersionAction(argparse.Action):
