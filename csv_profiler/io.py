@@ -80,10 +80,12 @@ class StreamingCsvReader:
         self._header_read = False
 
     def read_header(self) -> List[str]:
-        """Read and validate the CSV header row."""
+        """Read and validate the CSV header row, if headers are enabled."""
         if self._header_read:
             return self.columns
         self._header_read = True
+        if not self.has_header:
+            return self.columns
         try:
             row = next(self.reader, None)
             self.header_line = self.reader.line_num
