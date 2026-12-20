@@ -193,12 +193,14 @@ def read_csv_path(
     delimiter: str = DEFAULT_DELIMITER,
     missing_values: Iterable[str] = (),
     strict_numeric: bool = False,
+    has_header: bool = True,
 ) -> Dict[str, List[str]]:
     """Read a CSV file from disk and return its parsed columns in memory.
 
     For large files prefer :func:`csv_profiler.core.profile_csv_path`, which
     streams rows directly from disk without retaining cell values.
     """
+    validate_encoding(encoding)
     with open(path, "r", encoding=encoding, newline="") as handle:
         return parse_csv_text(
             handle.read(),
