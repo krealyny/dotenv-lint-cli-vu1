@@ -261,6 +261,7 @@ def profile_csv_path(
 ) -> Dict[str, Dict[str, Any]]:
     """Profile a CSV file on disk by streaming rows without loading the file."""
     validate_delimiter(delimiter)
+    validate_encoding(encoding)
     with open(path, "r", encoding=encoding, newline="") as handle:
         return profile_stream(
             handle,
@@ -268,6 +269,8 @@ def profile_csv_path(
             missing_values=missing_values,
             strict_numeric=strict_numeric,
             row_validator=row_validator,
+            has_header=has_header,
+            columns=columns,
         )
 
 
