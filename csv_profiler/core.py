@@ -205,6 +205,25 @@ def profile_stream(
     table = StreamingCsvReader(
         stream, delimiter=delimiter, has_header=has_header
     )
+    table.read_header()
+    pipeline = _ProfilePipeline(profiler)
+    if row_validator is not None:
+        pipeline.validate_row = row_validator  # type: ignore[method-assign]
+
+    def _bind(selected: Sequence[str]) -> None:
+        positions = {name: table.positions[name] for name in selected}
+        pipeline.parse_header(selected, positions=positions)
+
+    if table.has_header:
+        _bind(select_columns(requested, table.columns))
+    for line, row in table:
+        if not table.has_header and not table.columns:
+            table.assign_positional_columns(len(row))
+            _bind(select_columns(requested, table.columns))
+        pipeline.dispatch_row(row, line=line)
+    if not table.has_header and not table.columns:
+        _bind(select_columns(requested, table.columns))
+    return pipeline.assemble_report()
 
 
 def profile_csv_text(
@@ -214,6 +233,8 @@ def profile_csv_text(
     missing_values: Iterable[str] = (),
     strict_numeric: bool = False,
     row_validator: Optional[Callable[[Sequence[str], Optional[int]], None]] = None,
+    has_header: bool = True,
+    columns: Optional[Sequence[str]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Profile CSV text and return a per-column statistics report."""
     return profile_stream(
