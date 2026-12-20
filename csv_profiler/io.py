@@ -129,7 +129,23 @@ def parse_csv_text(
     return columns
 
 
-def read_csv_path(path: str, encoding: str = DEFAULT_ENCODING) -> Dict[str, List[str]]:
-    """Read a CSV file from disk and return its parsed columns."""
+def read_csv_path(
+    path: str,
+    encoding: str = DEFAULT_ENCODING,
+    *,
+    delimiter: str = DEFAULT_DELIMITER,
+    missing_values: Iterable[str] = (),
+    strict_numeric: bool = False,
+) -> Dict[str, List[str]]:
+    """Read a CSV file from disk and return its parsed columns in memory.
+
+    For large files prefer :func:`csv_profiler.core.profile_csv_path`, which
+    streams rows directly from disk without retaining cell values.
+    """
     with open(path, "r", encoding=encoding, newline="") as handle:
-        return parse_csv_text(handle.read())
+        return parse_csv_text(
+            handle.read(),
+            delimiter=delimiter,
+            missing_values=missing_values,
+            strict_numeric=strict_numeric,
+        )
