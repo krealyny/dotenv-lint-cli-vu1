@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased] - 2026-12-22
+
+### Added
+- Streaming aggregation: `ColumnAccumulator`, `StreamingProfiler`, `StreamingCsvReader`, `profile_stream`, and `normalize_missing_values`; `profile_csv_path` now streams rows from disk without loading the whole CSV.
+- `ProfileError` with structured `.line`, `.column`, `.code`, and `.to_dict()`, plus `format_error` for text and machine-readable JSON stderr output.
+- CLI options: `--format {text,json}`, `--delimiter`, `--encoding`, `--missing-values`, and `--strict-numeric`, with line/column error reporting for duplicate headers, invalid delimiters, CSV syntax errors, and strict numeric failures.
+- JSON output mode (`--format json`) emitting the report to stdout and structured error objects to stderr.
+- `DEFAULT_DELIMITER` and `DEFAULT_MISSING_VALUES` constants, re-exported by `csv_profiler` and `profiler.py`.
+- 30 new unit tests covering streaming accuracy, compensated summation, custom missing tokens, delimiters, encodings, strict numeric validation, JSON/text formatting, and CLI subprocess behavior.
+
+### Changed
+- `stats.py` replaces list-based numeric aggregation with Neumaier-compensated running sums; memory no longer scales with row count.
+- `io.py` and `core.py` validate delimiters, reject duplicate column names, and propagate structured line/column errors; `parse_csv_text` and `read_csv_path` retain in-memory behavior with optional new parameters.
+- `format_report` accepts `output_format="text"` or `"json"`; CLI stdin strips a leading UTF-8 BOM.
+- `README.md` documents streaming behavior, the expanded API, and all new CLI options with examples.
+
 ## [Unreleased] - 2026-12-11
 
 ### Added
