@@ -38,15 +38,56 @@ def normalize_missing_values(values: Iterable[str] = ()) -> frozenset[str]:
 class ColumnAccumulator:
     """Constant-memory accumulator for one CSV column.
 
-    ``count`` is the number of data rows, ``missing`` the number of empty
-    strings, and ``unique`` the number of distinct non-empty values. When every
-    non-empty value is a finite float, ``min``, ``max`` and ``mean`` (rounded to
-    ``MEAN_PRECISION`` decimals) are included as well.
+    Only counts, distinct values, numeric extremes and a compensated running
+    sum are retained, so arbitrarily long columns can be profiled without
+    loading all of their values into memory.
     """
-    non_empty = [value for value in values if value != ""]
-    numbers: List[float] = []
-    for value in non_empty:
-        number = _as_finite_float(value)
+
+    __slots__ = (
+        "name",
+        "missing_values",
+        "strict_numeric",
+        "count",
+        "missing",
+        "unique",
+        "numeric",
+        "numeric_count",
+        "min",
+        "max",
+        "_sum",
+        "_compensation",
+    )
+
+    def __init__(
+        self,
+        name: str,
+        *,
+        missing_values: frozenset[str] = DEFAULT_MISSING_VALUES,
+        strict_numeric: bool = False,
+    ) -> None:
+        self.name = name
+        self.missing_values = missing_values
+        self.strict_numeric = strict_numeric
+        self.count = 0
+        self.missing = 0
+        self.unique: set[str] = set()
+        self.numeric = True
+        self.numeric_count = 0
+        self.min: Optional[float] = None
+        self.max: Optional[float] = None
+        self._sum = 0.0
+        self._compensation = 0.0
+
+    def add(self, value: str, *, line: Optional[int] = None) -> None:
+        """Incorporate one stripped-or-raw cell value into the statistics."""
+        stripped = value.strip()
+        self.count += 1
+        if stripped.lower() in self.missing_values:
+            self.missing += 1
+            return
+
+        self.unique.add(stripped)
+        number = _as_finite_float(stripped)
         if number is None:
             break
         numbers.append(number)
