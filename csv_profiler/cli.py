@@ -263,6 +263,26 @@ def _profile_options(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+def _error_format(argv: Optional[Sequence[str]]) -> str:
+    """Determine stderr format for argument-parse failures."""
+    if argv is None:
+        return DEFAULT_FORMAT
+    explicit = [arg for arg in argv if arg.startswith("--format=")]
+    if explicit:
+        value = explicit[-1].split("=", 1)[1]
+        return value if value in OUTPUT_FORMATS else DEFAULT_FORMAT
+    if "--json" in argv:
+        return "json"
+    for index, arg in enumerate(argv):
+        if arg == "--format" and index + 1 < len(argv):
+            return argv[index + 1] if argv[index + 1] in OUTPUT_FORMATS else DEFAULT_FORMAT
+    return DEFAULT_FORMAT
+
+
+def _options_without_encoding(options: dict[str, Any]) -> dict[str, Any]:
+    return {key: value for key, value in options.items() if key != "encoding"}
+
+
 def run_cli(
     argv: Optional[Sequence[str]] = None,
     stdout: Optional[TextIO] = None,
