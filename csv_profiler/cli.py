@@ -242,9 +242,17 @@ def _profile_options(args: argparse.Namespace) -> dict[str, Any]:
     columns = _parse_columns(args.columns)
     if args.format not in OUTPUT_FORMATS:
         raise ProfileError(
-            "delimiter must be a single character other than newline",
-            code="invalid_delimiter",
-        ) from exc
+            f"unsupported output format {args.format!r}; choose 'text' or 'json'",
+            code="invalid_format",
+        )
+    has_header = bool(args.has_header)
+    if not has_header and columns:
+        for name in columns:
+            if not name.startswith("field_") or not name[6:].isdigit() or int(name[6:]) < 1:
+                raise ProfileError(
+                    f"with --no-header, --columns must use positional field_1, field_2, ... names; got {name!r}",
+                    code="invalid_columns",
+                )
     return {
         "delimiter": delimiter,
         "missing_values": _parse_missing_values(args.missing_values),
