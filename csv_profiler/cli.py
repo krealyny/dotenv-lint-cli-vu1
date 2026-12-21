@@ -237,9 +237,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _profile_options(args: argparse.Namespace) -> dict[str, Any]:
-    try:
-        delimiter = validate_delimiter(args.delimiter)
-    except ProfileError as exc:
+    delimiter = validate_delimiter(args.delimiter)
+    encoding = validate_encoding(args.encoding)
+    columns = _parse_columns(args.columns)
+    if args.format not in OUTPUT_FORMATS:
         raise ProfileError(
             "delimiter must be a single character other than newline",
             code="invalid_delimiter",
