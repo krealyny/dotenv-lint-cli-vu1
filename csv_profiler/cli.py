@@ -14,9 +14,20 @@ from .errors import ProfileError
 from .io import DEFAULT_DELIMITER, DEFAULT_ENCODING, validate_delimiter
 from .stats import BASE_STAT_KEYS, NUMERIC_STAT_KEYS
 
+DEFAULT_FORMAT = "text"
 
-def format_report(report: Mapping[str, Mapping[str, Any]]) -> str:
-    """Render a profiling report as CSV text (empty string for an empty report)."""
+
+def format_report(
+    report: Mapping[str, Mapping[str, Any]], *, output_format: str = DEFAULT_FORMAT
+) -> str:
+    """Render a profiling report as CSV (``text``) or JSON (``json``)."""
+    if output_format == "json":
+        return json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    if output_format != "text":
+        raise ProfileError(
+            f"unsupported output format {output_format!r}; choose 'text' or 'json'",
+            code="invalid_format",
+        )
     if not report:
         return ""
     include_numeric = any(
