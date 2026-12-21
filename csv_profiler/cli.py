@@ -255,6 +255,7 @@ def _profile_options(args: argparse.Namespace) -> dict[str, Any]:
                 )
     return {
         "delimiter": delimiter,
+        "encoding": encoding,
         "missing_values": _parse_missing_values(args.missing_values),
         "strict_numeric": bool(args.strict_numeric),
     }
