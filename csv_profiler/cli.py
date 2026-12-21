@@ -164,6 +164,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = _Parser(
         prog="profiler.py",
         description="Profile the columns of a CSV file using streaming aggregation.",
+        epilog=(
+            "Exit status: 0 on success, 1 for input/data errors, 2 for invalid "
+            "arguments. Reports go to stdout; errors go to stderr."
+        ),
     )
     parser.add_argument(
         "path",
