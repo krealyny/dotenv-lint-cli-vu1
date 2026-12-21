@@ -178,9 +178,18 @@ def build_parser() -> argparse.ArgumentParser:
     format_group = parser.add_mutually_exclusive_group()
     format_group.add_argument(
         "--format",
-        choices=("text", "json"),
-        default=DEFAULT_FORMAT,
-        help="Output format: CSV text (default) or JSON.",
+        choices=OUTPUT_FORMATS,
+        default=argparse.SUPPRESS,
+        metavar="FORMAT",
+        help=f"Output format: CSV text (default: {DEFAULT_FORMAT}) or json.",
+    )
+    format_group.add_argument(
+        "--json",
+        action="store_const",
+        const="json",
+        dest="format",
+        default=argparse.SUPPRESS,
+        help="Shortcut for --format json (mutually exclusive with --format).",
     )
     parser.add_argument(
         "--delimiter",
