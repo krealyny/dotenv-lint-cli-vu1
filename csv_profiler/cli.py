@@ -69,9 +69,31 @@ def build_parser() -> argparse.ArgumentParser:
         help="Path to a CSV file, or '-' to read from stdin; omit for no-op compatibility mode.",
     )
     parser.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default=DEFAULT_FORMAT,
+        help="Output format: CSV text (default) or JSON.",
+    )
+    parser.add_argument(
+        "--delimiter",
+        default=DEFAULT_DELIMITER,
+        help=f"Single-character CSV field delimiter (default: {DEFAULT_DELIMITER!r}).",
+    )
+    parser.add_argument(
         "--encoding",
         default=DEFAULT_ENCODING,
         help=f"Text encoding for the input file (default: {DEFAULT_ENCODING}).",
+    )
+    parser.add_argument(
+        "--missing-values",
+        default=None,
+        metavar="TOKENS",
+        help="Comma-separated case-insensitive tokens treated as missing cells (empty cells are always missing).",
+    )
+    parser.add_argument(
+        "--strict-numeric",
+        action="store_true",
+        help="Fail with line/column details when a non-missing cell is not a finite number.",
     )
     return parser
 
