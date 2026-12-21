@@ -18,10 +18,12 @@ from csv_profiler import (
     compute_column_stats,
     format_error,
     format_report,
+    normalize_missing_values,
     parse_csv_text,
     profile_columns,
     profile_csv_path,
     profile_csv_text,
+    profile_stream,
     run_cli,
 )
 from profiler import profile_csv_text as legacy_profile_csv_text
