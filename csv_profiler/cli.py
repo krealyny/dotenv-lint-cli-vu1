@@ -7,10 +7,11 @@ import csv
 import io
 import json
 import sys
-from typing import Any, Mapping, Optional, Sequence, TextIO
+from typing import Any, Iterable, Mapping, Optional, Sequence, TextIO
 
-from .core import profile_csv_text
-from .io import DEFAULT_ENCODING
+from .core import profile_csv_path, profile_stream
+from .errors import ProfileError
+from .io import DEFAULT_DELIMITER, DEFAULT_ENCODING, validate_delimiter
 from .stats import BASE_STAT_KEYS, NUMERIC_STAT_KEYS
 
 
