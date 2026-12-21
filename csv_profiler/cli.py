@@ -161,7 +161,7 @@ def _parse_columns(raw: Optional[str]) -> Optional[list[str]]:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
+    parser = _Parser(
         prog="profiler.py",
         description="Profile the columns of a CSV file using streaming aggregation.",
     )
