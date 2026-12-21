@@ -114,7 +114,11 @@ def format_report(
         fieldnames.extend(NUMERIC_STAT_KEYS)
 
     buffer = io.StringIO()
-    writer = csv.DictWriter(buffer, fieldnames=["column", *fieldnames], lineterminator="\n")
+    writer = csv.DictWriter(
+        buffer,
+        fieldnames=list(REPORT_FIELD_ORDER[: 1 + len(fieldnames)]),
+        lineterminator="\n",
+    )
     writer.writeheader()
     for column, info in report.items():
         writer.writerow({"column": column, **{key: info.get(key, "") for key in fieldnames}})
