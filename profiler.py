@@ -26,12 +26,15 @@ from csv_profiler import (
     profile_columns,
     profile_csv_path,
     profile_csv_text,
+    profile_stream,
     read_csv_path,
     run_cli,
 )
 
 __all__ = [
     "BASE_STAT_KEYS",
+    "ColumnAccumulator",
+    "DEFAULT_DELIMITER",
     "DEFAULT_ENCODING",
     "MEAN_PRECISION",
     "NUMERIC_STAT_KEYS",
