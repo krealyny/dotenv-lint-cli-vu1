@@ -200,7 +200,22 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--encoding",
         default=DEFAULT_ENCODING,
-        help=f"Text encoding for the input file (default: {DEFAULT_ENCODING}).",
+        metavar="ENCODING",
+        help=f"Text encoding for file input (default: {DEFAULT_ENCODING}).",
+    )
+    header_group = parser.add_mutually_exclusive_group()
+    header_group.add_argument(
+        "--no-header",
+        dest="has_header",
+        action="store_false",
+        default=argparse.SUPPRESS,
+        help="Treat all rows as data; name columns field_1, field_2, ... from the first row.",
+    )
+    header_group.add_argument(
+        "--columns",
+        default=None,
+        metavar="NAMES",
+        help="Comma-separated columns to include, in output order (default: all columns).",
     )
     parser.add_argument(
         "--missing-values",
