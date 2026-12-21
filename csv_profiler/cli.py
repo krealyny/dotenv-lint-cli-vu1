@@ -151,7 +151,7 @@ def run_cli(
         err.write(format_error(wrapped, output_format=args.format))
         return 1
 
-    output = format_report(report)
+    output = format_report(report, output_format=args.format)
     if output:
         out.write(output)
     return 0
