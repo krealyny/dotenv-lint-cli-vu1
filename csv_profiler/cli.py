@@ -292,7 +292,8 @@ def run_cli(
     """Run the CLI and return a process exit status.
 
     With no arguments the command produces no output and returns 0, preserving
-    the no-op behavior of the original ``profiler.py`` script.
+    the no-op behavior of the original ``profiler.py`` script. Option values are
+    still validated so invalid combinations never pass silently.
     """
     out = stdout if stdout is not None else sys.stdout
     err = stderr if stderr is not None else sys.stderr
