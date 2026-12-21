@@ -149,6 +149,17 @@ def _parse_missing_values(raw: Optional[str]) -> list[str]:
     return [part.strip() for part in raw.split(",") if part.strip()]
 
 
+def _parse_columns(raw: Optional[str]) -> Optional[list[str]]:
+    if raw is None:
+        return None
+    names = [part.strip() for part in raw.split(",") if part.strip()]
+    if not names:
+        raise ProfileError("--columns requires at least one column name", code="invalid_columns")
+    if len(set(names)) != len(names):
+        raise ProfileError("duplicate column name in --columns", code="invalid_columns")
+    return names
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="profiler.py",
