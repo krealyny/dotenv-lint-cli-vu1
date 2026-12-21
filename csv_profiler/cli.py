@@ -107,7 +107,7 @@ def format_report(
     if not report:
         return ""
     include_numeric = any(
-        key in column for column in report.values() for key in NUMERIC_STAT_KEYS
+        key in info for info in report.values() for key in NUMERIC_STAT_KEYS
     )
     fieldnames = list(BASE_STAT_KEYS)
     if include_numeric:
