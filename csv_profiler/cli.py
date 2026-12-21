@@ -135,13 +135,20 @@ def run_cli(
     try:
         options = _profile_options(args)
         if args.path == "-":
-            text = input_stream.read()
+            data = input_stream.read()
+            report = profile_stream(
+                io.StringIO(data.lstrip("\ufeff")), **options
+            )
         else:
-            with open(args.path, "r", encoding=args.encoding, newline="") as handle:
-                text = handle.read()
-        report = profile_csv_text(text)
-    except (OSError, UnicodeError) as exc:
-        print(f"error: {exc}", file=err)
+            report = profile_csv_path(
+                args.path, encoding=args.encoding, **options
+            )
+    except ProfileError as exc:
+        err.write(format_error(exc, output_format=args.format))
+        return 1
+    except (OSError, UnicodeError, csv.Error) as exc:
+        wrapped = ProfileError(str(exc), code="input_error")
+        err.write(format_error(wrapped, output_format=args.format))
         return 1
 
     output = format_report(report)
