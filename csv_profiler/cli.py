@@ -127,6 +127,11 @@ def format_report(
 
 def format_error(error: ProfileError, *, output_format: str = DEFAULT_FORMAT) -> str:
     """Render an error for stderr in text or machine-readable JSON form."""
+    if output_format not in OUTPUT_FORMATS:
+        raise ProfileError(
+            f"unsupported output format {output_format!r}; choose 'text' or 'json'",
+            code="invalid_format",
+        )
     if output_format == "json":
         return json.dumps({"ok": False, "error": error.to_dict()}, ensure_ascii=False) + "\n"
     return f"error: {error}\n"
