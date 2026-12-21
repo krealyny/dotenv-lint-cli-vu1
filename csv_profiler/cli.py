@@ -175,7 +175,8 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="?",
         help="Path to a CSV file, or '-' to read from stdin; omit for no-op compatibility mode.",
     )
-    parser.add_argument(
+    format_group = parser.add_mutually_exclusive_group()
+    format_group.add_argument(
         "--format",
         choices=("text", "json"),
         default=DEFAULT_FORMAT,
