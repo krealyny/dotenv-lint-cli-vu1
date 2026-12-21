@@ -98,6 +98,21 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _profile_options(args: argparse.Namespace) -> dict[str, Any]:
+    try:
+        delimiter = validate_delimiter(args.delimiter)
+    except ProfileError as exc:
+        raise ProfileError(
+            "delimiter must be a single character other than newline",
+            code="invalid_delimiter",
+        ) from exc
+    return {
+        "delimiter": delimiter,
+        "missing_values": _parse_missing_values(args.missing_values),
+        "strict_numeric": bool(args.strict_numeric),
+    }
+
+
 def run_cli(
     argv: Optional[Sequence[str]] = None,
     stdout: Optional[TextIO] = None,
@@ -118,6 +133,7 @@ def run_cli(
         return 0
 
     try:
+        options = _profile_options(args)
         if args.path == "-":
             text = input_stream.read()
         else:
