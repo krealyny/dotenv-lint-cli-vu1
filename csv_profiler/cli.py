@@ -45,10 +45,23 @@ def format_report(
     return buffer.getvalue()
 
 
+def format_error(error: ProfileError, *, output_format: str = DEFAULT_FORMAT) -> str:
+    """Render an error for stderr in text or machine-readable JSON form."""
+    if output_format == "json":
+        return json.dumps({"ok": False, "error": error.to_dict()}, ensure_ascii=False) + "\n"
+    return f"error: {error}\n"
+
+
+def _parse_missing_values(raw: Optional[str]) -> list[str]:
+    if raw is None:
+        return []
+    return [part.strip() for part in raw.split(",") if part.strip()]
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="profiler.py",
-        description="Profile the columns of a CSV file.",
+        description="Profile the columns of a CSV file using streaming aggregation.",
     )
     parser.add_argument(
         "path",
