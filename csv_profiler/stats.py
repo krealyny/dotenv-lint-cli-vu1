@@ -89,16 +89,124 @@ class ColumnAccumulator:
         self.unique.add(stripped)
         number = _as_finite_float(stripped)
         if number is None:
-            break
-        numbers.append(number)
+            if self.strict_numeric:
+                raise ProfileError(
+                    f"non-numeric value {stripped!r} in strict-numeric mode",
+                    line=line,
+                    column=self.name,
+                    code="strict_numeric",
+                )
+            self.numeric = False
+            return
 
-    info: Dict[str, Any] = {
-        "count": len(values),
-        "missing": len(values) - len(non_empty),
-        "unique": len(set(non_empty)),
-    }
-    if numbers and len(numbers) == len(non_empty):
-        info["min"] = min(numbers)
-        info["max"] = max(numbers)
-        info["mean"] = round(statistics.mean(numbers), MEAN_PRECISION)
-    return info
+        if not self.numeric:
+            return
+
+        # Neumaier compensated summation keeps the running mean accurate
+        # without retaining every numeric value.
+        total = self._sum + number
+        if abs(self._sum) >= abs(number):
+            self._compensation += (self._sum - total) + number
+        else:
+            self._compensation += (number - total) + self._sum
+        self._sum = total
+        self.numeric_count += 1
+        if self.min is None or number < self.min:
+            self.min = number
+        if self.max is None or number > self.max:
+            self.max = number
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Return the accumulated statistics as a plain dict."""
+        info: Dict[str, Any] = {
+            "count": self.count,
+            "missing": self.missing,
+            "unique": len(self.unique),
+        }
+        if self.numeric and self.min is not None and self.max is not None:
+            info["min"] = self.min
+            info["max"] = self.max
+            info["mean"] = round(
+                (self._sum + self._compensation) / self.numeric_count,
+                MEAN_PRECISION,
+            )
+        return info
+
+
+class StreamingProfiler:
+    """Accumulate statistics for a table fed one row at a time."""
+
+    def __init__(
+        self,
+        *,
+        missing_values: Iterable[str] = (),
+        strict_numeric: bool = False,
+    ) -> None:
+        self.missing_values = normalize_missing_values(missing_values)
+        self.strict_numeric = strict_numeric
+        self._columns: Dict[str, ColumnAccumulator] = {}
+        self._order: List[str] = []
+
+    def _get(self, name: str) -> ColumnAccumulator:
+        acc = self._columns.get(name)
+        if acc is None:
+            acc = ColumnAccumulator(
+                name,
+                missing_values=self.missing_values,
+                strict_numeric=self.strict_numeric,
+            )
+            self._columns[name] = acc
+            self._order.append(name)
+        return acc
+
+    def set_columns(self, names: Iterable[str]) -> None:
+        """Register header column names in output order."""
+        for name in names:
+            self._get(name)
+
+    def add_value(self, name: str, value: str, *, line: Optional[int] = None) -> None:
+        """Add a single cell value to the named column."""
+        self._get(name).add(value, line=line)
+
+    def add_row(
+        self,
+        row: Sequence[str],
+        *,
+        positions: Optional[Dict[str, int]] = None,
+        line: Optional[int] = None,
+    ) -> None:
+        """Add one data row using header ``positions`` (name -> row index)."""
+        mapping = positions if positions is not None else {name: i for i, name in enumerate(self._order)}
+        for name in self._order:
+            index = mapping.get(name)
+            value = row[index] if index is not None and index < len(row) else ""
+            self._columns[name].add(value, line=line)
+
+    def report(self) -> Dict[str, Dict[str, Any]]:
+        """Return the per-column statistics report."""
+        return {name: self._columns[name].to_dict() for name in self._order}
+
+
+def compute_column_stats(
+    values: Sequence[str],
+    *,
+    missing_values: Iterable[str] = (),
+    strict_numeric: bool = False,
+) -> Dict[str, Any]:
+    """Summarize one column of cell values.
+
+    ``count`` is the number of data rows, ``missing`` the number of empty or
+    configured missing tokens, and ``unique`` the number of distinct non-empty,
+    non-missing values. When every non-empty, non-missing value is a finite
+    float, ``min``, ``max`` and ``mean`` (rounded to ``MEAN_PRECISION``
+    decimals) are included as well. In ``strict_numeric`` mode a non-numeric
+    value raises :class:`ProfileError`.
+    """
+    accumulator = ColumnAccumulator(
+        "<column>",
+        missing_values=normalize_missing_values(missing_values),
+        strict_numeric=strict_numeric,
+    )
+    for value in values:
+        accumulator.add(value)
+    return accumulator.to_dict()

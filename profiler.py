@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from csv_profiler import (
     BASE_STAT_KEYS,
+    ColumnAccumulator,
+    DEFAULT_DELIMITER,
     DEFAULT_ENCODING,
     MEAN_PRECISION,
     NUMERIC_STAT_KEYS,
