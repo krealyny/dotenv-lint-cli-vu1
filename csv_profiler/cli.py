@@ -194,6 +194,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--delimiter",
         default=DEFAULT_DELIMITER,
+        metavar="CHAR",
         help=f"Single-character CSV field delimiter (default: {DEFAULT_DELIMITER!r}).",
     )
     parser.add_argument(
