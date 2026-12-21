@@ -169,6 +169,7 @@ def build_parser() -> argparse.ArgumentParser:
             "arguments. Reports go to stdout; errors go to stderr."
         ),
     )
+    parser.set_defaults(format=DEFAULT_FORMAT, has_header=DEFAULT_HAS_HEADER)
     parser.add_argument(
         "path",
         nargs="?",
