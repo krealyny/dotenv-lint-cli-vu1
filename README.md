@@ -62,13 +62,18 @@ Additional public helpers:
 
 | Function / Class | Module | Description |
 | --- | --- | --- |
-| `parse_csv_text(text)` | `csv_profiler.io` | Parse CSV text into `{column: [stripped values]}`. |
-| `read_csv_path(path, encoding="utf-8")` | `csv_profiler.io` | Read a CSV file and parse its columns. |
-| `compute_column_stats(values)` | `csv_profiler.stats` | Compute the stats dict for a single column. |
-| `profile_columns(columns)` | `csv_profiler.core` | Profile already-parsed column data. |
-| `profile_csv_text(text)` | `csv_profiler.core` | Parse and profile CSV text. |
-| `profile_csv_path(path, encoding="utf-8")` | `csv_profiler.core` | Read and profile a CSV file. |
-| `format_report(report)` | `csv_profiler.cli` | Render a report as CSV text. |
+| `parse_csv_text(text, delimiter=",", ...)` | `csv_profiler.io` | Parse CSV text into `{column: [stripped values]}`. |
+| `read_csv_path(path, encoding="utf-8", ...)` | `csv_profiler.io` | Read a CSV file and parse its columns in memory. |
+| `compute_column_stats(values, ...)` | `csv_profiler.stats` | Compute the stats dict for a single column. |
+| `ColumnAccumulator` / `StreamingProfiler` | `csv_profiler.stats` | Reusable constant-memory accumulation primitives. |
+| `normalize_missing_values(tokens)` | `csv_profiler.stats` | Normalize custom missing-value tokens (stripped, lowercased). |
+| `profile_columns(columns, ...)` | `csv_profiler.core` | Profile already-parsed column data. |
+| `profile_stream(stream, ...)` | `csv_profiler.core` | Profile any text stream row by row. |
+| `profile_csv_text(text, ...)` | `csv_profiler.core` | Parse and profile CSV text with streaming aggregation. |
+| `profile_csv_path(path, encoding="utf-8", ...)` | `csv_profiler.core` | Stream and profile a CSV file on disk. |
+| `format_report(report, output_format="text")` | `csv_profiler.cli` | Render a report as CSV text or JSON. |
+| `format_error(error, output_format="text")` | `csv_profiler.cli` | Render a `ProfileError` for stderr. |
+| `ProfileError` | `csv_profiler.errors` | Structured error carrying `.line`, `.column`, `.code`, `.to_dict()`. |
 | `build_parser()` / `run_cli(argv=None, ...)` / `main()` | `csv_profiler.cli` | Build the CLI parser / run the CLI programmatically. |
 
 Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENCODING`.
