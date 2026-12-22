@@ -11,10 +11,11 @@ profiler.py              Compatibility facade: re-exports the public API and del
 csv_profiler/
   __init__.py            Public package API and version-free exports
   __main__.py            `python -m csv_profiler` entrypoint
-  io.py                  CSV text parsing and file reading (parse_csv_text, read_csv_path)
-  stats.py               Column statistics (compute_column_stats, stat key constants)
-  core.py                Orchestration (profile_columns, profile_csv_text, profile_csv_path)
-  cli.py                 Result formatting and CLI (format_report, build_parser, run_cli, main)
+  errors.py              Structured ProfileError with line/column/code details
+  io.py                  Streaming CSV reader, delimiter validation, parsing helpers
+  stats.py               Constant-memory ColumnAccumulator / StreamingProfiler
+  core.py                Streaming orchestration (profile_stream, profile_csv_path, ...)
+  cli.py                 Text/JSON formatting, CLI parser and runner
 test_profiler.py         Unit tests for all layers, facade compatibility, and CLI behavior
 ```
 
