@@ -315,6 +315,7 @@ def run_cli(
     if args.path is None:
         return EXIT_OK
 
+    profile_options = _options_without_encoding(options)
     try:
         options = _profile_options(args)
         if args.path == "-":
