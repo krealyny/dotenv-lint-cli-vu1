@@ -30,7 +30,7 @@ from profiler import profile_csv_text
 New code should prefer the package entrypoint (identical function objects are re-exported by `profiler.py`):
 
 ```python
-from csv_profiler import profile_csv_text, profile_csv_path
+from csv_profiler import profile_csv_text, profile_csv_path, profile_stream
 ```
 
 ## API
