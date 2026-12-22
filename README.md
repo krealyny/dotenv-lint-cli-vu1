@@ -60,7 +60,7 @@ summary = profile_csv_text("name,score\nalice,90\nbob,80\ncharlie,\n")
 
 Additional public helpers:
 
-| Function | Module | Description |
+| Function / Class | Module | Description |
 | --- | --- | --- |
 | `parse_csv_text(text)` | `csv_profiler.io` | Parse CSV text into `{column: [stripped values]}`. |
 | `read_csv_path(path, encoding="utf-8")` | `csv_profiler.io` | Read a CSV file and parse its columns. |
