@@ -300,7 +300,17 @@ def run_cli(
     input_stream = stdin if stdin is not None else sys.stdin
     parser = build_parser()
     parser.set_defaults(_version_stream=out)
-    args = parser.parse_args(list(argv) if argv is not None else None)
+    try:
+        args = parser.parse_args(list(argv) if argv is not None else None)
+    except ArgumentError as exc:
+        err.write(format_error(exc, output_format=_error_format(argv)))
+        return EXIT_USAGE
+
+    try:
+        options = _profile_options(args)
+    except ProfileError as exc:
+        err.write(format_error(exc, output_format=args.format))
+        return EXIT_ERROR
 
     if args.path is None:
         return 0
