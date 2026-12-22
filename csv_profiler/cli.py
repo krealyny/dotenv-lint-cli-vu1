@@ -337,7 +337,7 @@ def run_cli(
     output = format_report(report, output_format=args.format)
     if output:
         out.write(output)
-    return 0
+    return EXIT_OK
 
 
 def main() -> int:
