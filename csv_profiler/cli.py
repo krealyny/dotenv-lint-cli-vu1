@@ -313,7 +313,7 @@ def run_cli(
         return EXIT_ERROR
 
     if args.path is None:
-        return 0
+        return EXIT_OK
 
     try:
         options = _profile_options(args)
