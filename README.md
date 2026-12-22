@@ -33,6 +33,17 @@ New code should prefer the package entrypoint (identical function objects are re
 from csv_profiler import profile_csv_text, profile_csv_path, profile_stream
 ```
 
+## Streaming behavior
+
+`profile_csv_path` and `profile_stream` consume rows one at a time via `csv.reader`, keeping only counters, distinct non-missing values, numeric extremes and a Neumaier-compensated running sum per column. Memory grows with the number of distinct values, not with the number of rows. `parse_csv_text` / `read_csv_path` remain available when an in-memory `{column: [values]}` mapping is explicitly needed.
+
+```python
+with open("large.csv", encoding="utf-8", newline="") as handle:
+    summary = profile_stream(handle, delimiter=";", missing_values=["N/A", "null"])
+```
+
+For each column, the report contains `count` (data rows), `missing` (empty or configured missing tokens), and `unique` (distinct non-empty, non-missing values, stripped). When every non-empty, non-missing value parses as a finite float, `min`, `max`, and `mean` (rounded to 4 decimals) are included as well. `strict_numeric=True` raises `ProfileError` with the 1-based physical line number and column name on the first non-numeric cell.
+
 ## API
 
 `csv_profiler` (and `profiler.py`) exposes:
