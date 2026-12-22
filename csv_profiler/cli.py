@@ -324,7 +324,7 @@ def run_cli(
             report = profile_stream(io.StringIO(data), **profile_options)
         else:
             report = profile_csv_path(
-                args.path, encoding=args.encoding, **options
+                args.path, encoding=options["encoding"], **profile_options
             )
     except ProfileError as exc:
         err.write(format_error(exc, output_format=args.format))
