@@ -319,9 +319,9 @@ def run_cli(
     try:
         if args.path == "-":
             data = input_stream.read()
-            report = profile_stream(
-                io.StringIO(data.lstrip("\ufeff")), **options
-            )
+            if data.startswith("\ufeff"):
+                data = data[1:]
+            report = profile_stream(io.StringIO(data), **profile_options)
         else:
             report = profile_csv_path(
                 args.path, encoding=args.encoding, **options
