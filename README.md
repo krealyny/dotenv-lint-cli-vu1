@@ -90,7 +90,30 @@ python -m csv_profiler data.csv --encoding utf-8
 python profiler.py - < data.csv
 ```
 
-Unreadable files are reported to stderr with exit status 1.
+### Options
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `--format {text,json}` | `text` | CSV table (default) or machine-readable JSON report. |
+| `--delimiter CHAR` | `,` | Single-character CSV field delimiter. |
+| `--encoding ENCODING` | `utf-8` | Text encoding for the input file. |
+| `--missing-values TOKENS` | empty cells only | Comma-separated, case-insensitive tokens treated as missing (e.g. `N/A,null`). |
+| `--strict-numeric` | off | Fail on the first non-missing cell that is not a finite number. |
+
+Examples:
+
+```bash
+# JSON report for pipelines
+python profiler.py data.csv --format json
+
+# Semicolon-delimited Latin-1 file with custom missing tokens
+python -m csv_profiler data.csv --delimiter ';' --encoding cp1252 --missing-values 'N/A,null'
+
+# Strict numeric validation from stdin
+cat data.csv | python profiler.py - --strict-numeric --format json
+```
+
+Errors are written to stderr and exit with status 1. In text mode they include the physical line number and column name when available (e.g. `error: line 3, column 'b': non-numeric value 'oops' in strict-numeric mode`); in JSON mode stderr contains `{"ok": false, "error": {"code": ..., "message": ..., "line": ..., "column": ...}}` (with `line`/`column` omitted when unknown).
 
 ## Run Tests
 
