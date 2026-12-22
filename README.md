@@ -58,8 +58,6 @@ summary = profile_csv_text("name,score\nalice,90\nbob,80\ncharlie,\n")
 # }
 ```
 
-For each column, the report contains `count` (data rows), `missing` (empty or whitespace-only cells), and `unique` (distinct non-empty values, stripped). When every non-empty value parses as a finite float, `min`, `max`, and `mean` (rounded to 4 decimals) are included as well.
-
 Additional public helpers:
 
 | Function | Module | Description |
