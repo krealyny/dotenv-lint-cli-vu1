@@ -332,7 +332,7 @@ def run_cli(
     except (OSError, UnicodeError, csv.Error, LookupError) as exc:
         wrapped = ProfileError(str(exc), code="input_error")
         err.write(format_error(wrapped, output_format=args.format))
-        return 1
+        return EXIT_ERROR
 
     output = format_report(report, output_format=args.format)
     if output:
