@@ -317,7 +317,6 @@ def run_cli(
 
     profile_options = _options_without_encoding(options)
     try:
-        options = _profile_options(args)
         if args.path == "-":
             data = input_stream.read()
             report = profile_stream(
