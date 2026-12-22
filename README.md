@@ -1,6 +1,6 @@
 # dotenv-lint-cli-vu1
 
-Lightweight Python standard-library utility to profile CSV datasets (missing counts, distinct values, min/max/mean).
+Lightweight Python standard-library utility to profile CSV datasets (missing counts, distinct values, min/max/mean) using streaming aggregation — no third-party dependencies, and no need to load an entire CSV into memory.
 
 ## Module Structure
 
