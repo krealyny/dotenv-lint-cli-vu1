@@ -76,7 +76,7 @@ Additional public helpers:
 | `ProfileError` | `csv_profiler.errors` | Structured error carrying `.line`, `.column`, `.code`, `.to_dict()`. |
 | `build_parser()` / `run_cli(argv=None, ...)` / `main()` | `csv_profiler.cli` | Build the CLI parser / run the CLI programmatically. |
 
-Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENCODING`.
+Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENCODING`, `DEFAULT_DELIMITER`, `DEFAULT_MISSING_VALUES`.
 
 ## CLI
 
