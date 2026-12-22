@@ -328,8 +328,8 @@ def run_cli(
             )
     except ProfileError as exc:
         err.write(format_error(exc, output_format=args.format))
-        return 1
-    except (OSError, UnicodeError, csv.Error) as exc:
+        return EXIT_ERROR
+    except (OSError, UnicodeError, csv.Error, LookupError) as exc:
         wrapped = ProfileError(str(exc), code="input_error")
         err.write(format_error(wrapped, output_format=args.format))
         return 1
