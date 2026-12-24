@@ -33,6 +33,7 @@ from csv_profiler import (
 )
 
 __all__ = [
+    "__version__",
     "BASE_STAT_KEYS",
     "ColumnAccumulator",
     "DEFAULT_DELIMITER",
