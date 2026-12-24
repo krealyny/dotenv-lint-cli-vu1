@@ -16,8 +16,8 @@ All notable changes to this project are documented in this file, grouped by deve
 ## [Milestones 3-7/8: Streaming, validation, and structured errors] - 2026-12-22
 
 ### Added
-- Streaming aggregation: `ColumnAccumulator`, `StreamingProfiler`, `StreamingCsvReader`, `profile_stream`, and `normalize_missing_values`; `profile_csv_path` now streams rows from disk without loading the whole CSV.
-- `ProfileError` with structured `.line`, `.column`, `.code`, and `.to_dict()`, plus `format_error` for text and machine-readable JSON stderr output.
+- Streaming aggregation primitives: `ColumnAccumulator`, `StreamingProfiler`, `StreamingCsvReader`, `profile_stream`, and `normalize_missing_values`; `profile_csv_path` now streams rows from disk without loading the whole CSV.
+- Structured `ProfileError` with `.line`, `.column`, `.code`, `.to_dict()`, and `from_exception`, plus `format_error` for text and machine-readable JSON stderr output.
 - CLI options: `--format {text,json}`, `--delimiter`, `--encoding`, `--missing-values`, and `--strict-numeric`, with line/column error reporting for duplicate headers, invalid delimiters, CSV syntax errors, and strict numeric failures.
 - JSON output mode (`--format json`) emitting the report to stdout and structured error objects to stderr.
 - `DEFAULT_DELIMITER` and `DEFAULT_MISSING_VALUES` constants, re-exported by `csv_profiler` and `profiler.py`.
