@@ -41,7 +41,7 @@ All notable changes to this project are documented in this file, grouped by deve
 - CLI support for profiling a file path or stdin (`-`), with CSV-formatted output and error handling returning exit status 1 on unreadable input.
 - Unit tests covering package layers, facade re-export identity, report formatting, CLI paths/stdin/error handling, non-finite numeric values, and ragged CSV rows.
 
-### Changed
+### Behavior changes
 - `profiler.py` is now a compatibility facade that re-exports the original function and all package exports, and delegates CLI execution to `csv_profiler.cli.run_cli`; `python profiler.py` with no arguments remains a silent no-op.
 - `README.md` documents the new module structure, migration guidance from `profiler.py`, the expanded public API, and CLI usage.
 
