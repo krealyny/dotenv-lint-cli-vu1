@@ -9,6 +9,7 @@ import json
 import sys
 from typing import Any, Iterable, Mapping, Optional, Sequence, TextIO
 
+from . import __version__
 from .core import profile_csv_path, profile_stream
 from .errors import ProfileError
 from .io import DEFAULT_DELIMITER, DEFAULT_ENCODING, validate_delimiter
