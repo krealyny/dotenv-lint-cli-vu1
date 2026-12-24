@@ -29,7 +29,11 @@ All notable changes to this project are documented in this file, grouped by deve
 - `format_report` accepts `output_format="text"` or `"json"`; CLI stdin strips a leading UTF-8 BOM.
 - `README.md` documents streaming behavior, the expanded API, and all new CLI options with examples.
 
-## [Unreleased] - 2026-12-11
+### Compatibility
+- Existing calls to `profile_csv_text`, `parse_csv_text`, `read_csv_path`, `compute_column_stats`, and `profile_columns` keep their original signatures and return shapes, with new keyword-only options defaulting to prior behavior.
+- Reports keep the `count` / `missing` / `unique` keys; `min` / `max` / `mean` are still omitted for non-numeric columns and rounded to 4 decimals.
+
+## [Milestone 2/8: Package split and CLI] - 2026-12-11
 
 ### Added
 - `csv_profiler` package split into focused modules: `io.py` (CSV parsing/reading), `stats.py` (column statistics), `core.py` (orchestration), `cli.py` (formatting and command-line interface), `__init__.py` (public API), and `__main__.py` (`python -m csv_profiler`).
