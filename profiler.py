@@ -7,6 +7,7 @@ module path; all implementation now lives in the ``csv_profiler`` package.
 from __future__ import annotations
 
 from csv_profiler import (
+    __version__,
     BASE_STAT_KEYS,
     ColumnAccumulator,
     DEFAULT_DELIMITER,
