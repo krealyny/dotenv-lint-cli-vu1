@@ -6,6 +6,7 @@ Public API:
     * :func:`parse_csv_text` / :func:`read_csv_path`
     * :func:`format_report` / :func:`format_error` / :func:`run_cli` / :func:`main`
     * :class:`ProfileError` / :class:`StreamingProfiler`
+    * ``__version__``: current package release version
 """
 
 from __future__ import annotations
