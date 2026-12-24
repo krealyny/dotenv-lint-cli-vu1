@@ -2,7 +2,18 @@
 
 All notable changes to this project are documented in this file, grouped by development milestone. Entries summarize compatibility guarantees and behavior changes alongside added functionality.
 
-## [Unreleased] - 2026-12-22
+## [Milestone 8/8: Documentation and release hygiene] - 2026-12-26
+
+### Changed
+- Rewrote `README.md` as the definitive usage guide: requirements and standard-library-only installation, module structure, all CLI launchers, verified text/JSON example output, complete option table, error codes and exit statuses, Python API reference, streaming performance/memory characteristics, and test commands.
+- Reorganized `CHANGELOG.md` by milestone so compatibility guarantees and behavior changes are easy to audit before release.
+- Reviewed `.gitignore` for caches (`__pycache__/`, `*.py[cod]`, `.pytest_cache/`, `.mypy_cache/`, `.ruff_cache/`, `.coverage`), build artifacts (`dist/`, `build/`, `*.egg-info/`, `pip-wheel-metadata/`), virtual environments, and temporary test/log files (`*.tmp`, `*.log`, `*.bak`, `.env*`).
+
+### Compatibility
+- No runtime API or CLI behavior changes; `__version__` remains `1.0.0` and `profiler.py` continues to re-export the `csv_profiler` public API.
+- Verified the full suite (`python -m unittest discover -v`): 52 tests pass.
+
+## [Milestones 3-7/8: Streaming, validation, and structured errors] - 2026-12-22
 
 ### Added
 - Streaming aggregation: `ColumnAccumulator`, `StreamingProfiler`, `StreamingCsvReader`, `profile_stream`, and `normalize_missing_values`; `profile_csv_path` now streams rows from disk without loading the whole CSV.
