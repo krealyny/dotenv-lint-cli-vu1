@@ -1,6 +1,6 @@
 # dotenv-lint-cli-vu1
 
-Lightweight Python standard-library utility to profile CSV datasets (missing counts, distinct values, min/max/mean) using streaming aggregation — no third-party dependencies, and no need to load an entire CSV into memory.
+A lightweight streaming CSV column profiler written in Python with the standard library only. It reports per-column row counts, missing values, distinct values, and (for numeric columns) `min`, `max`, and `mean`, without loading the whole CSV into memory.
 
 ## Module Structure
 
