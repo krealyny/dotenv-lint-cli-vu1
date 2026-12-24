@@ -148,7 +148,9 @@ def run_cli(
     out = stdout if stdout is not None else sys.stdout
     err = stderr if stderr is not None else sys.stderr
     input_stream = stdin if stdin is not None else sys.stdin
-    args = build_parser().parse_args(list(argv) if argv is not None else None)
+    parser = build_parser()
+    parser.set_defaults(_version_stream=out)
+    args = parser.parse_args(list(argv) if argv is not None else None)
 
     if args.path is None:
         return 0
