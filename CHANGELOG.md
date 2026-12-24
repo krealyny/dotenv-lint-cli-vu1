@@ -45,7 +45,10 @@ All notable changes to this project are documented in this file, grouped by deve
 - `profiler.py` is now a compatibility facade that re-exports the original function and all package exports, and delegates CLI execution to `csv_profiler.cli.run_cli`; `python profiler.py` with no arguments remains a silent no-op.
 - `README.md` documents the new module structure, migration guidance from `profiler.py`, the expanded public API, and CLI usage.
 
-## [Unreleased] - 2026-12-09
+### Compatibility
+- `from profiler import profile_csv_text` and `python profiler.py` continue to work, with `profiler.py` re-exporting the identical function objects from `csv_profiler`.
+
+## [Milestone 1/8: Baseline] - 2026-12-09
 
 ### Added
 - Baseline smoke tests for `profile_csv_text` covering empty input, header-only input, numeric and non-numeric columns, whitespace handling, and the current no-op CLI behavior.
