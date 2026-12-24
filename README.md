@@ -4,7 +4,23 @@ A lightweight streaming CSV column profiler written in Python with the standard 
 
 > Despite the repository name (a historical template name), this project profiles CSV datasets — it does not lint `.env` files.
 
-The implementation lives in the `csv_profiler` package; `profiler.py` remains as a backward-compatible facade.
+## Requirements and installation
+
+- Python 3.10+ (uses `from __future__ import annotations` and built-in generic type syntax)
+- No third-party packages: only `argparse`, `codecs`, `csv`, `io`, `json`, `math`, `sys`, and `typing` from the standard library
+
+There is nothing to install. Clone the repository and run from its root:
+
+```bash
+python profiler.py --help
+python -m csv_profiler --help
+```
+
+You can also copy `csv_profiler/` and `profiler.py` into your own project, or import `csv_profiler` from the repository root via `PYTHONPATH`.
+
+## Module structure
+
+The implementation lives in the `csv_profiler` package; `profiler.py` is a backward-compatible facade that re-exports the same public objects and delegates CLI execution.
 
 ```text
 profiler.py              Compatibility facade: re-exports the public API and delegates CLI execution
