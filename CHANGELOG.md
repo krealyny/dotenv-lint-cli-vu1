@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this project are documented in this file.
+All notable changes to this project are documented in this file, grouped by development milestone. Entries summarize compatibility guarantees and behavior changes alongside added functionality.
 
 ## [Unreleased] - 2026-12-22
 
