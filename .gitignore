@@ -39,7 +39,7 @@ build/
 pip-wheel-metadata/
 .python-version
 
-# Logs and temporary files
+# Logs and temporary / test artifacts
 *.log
 *.tmp
 *.bak
