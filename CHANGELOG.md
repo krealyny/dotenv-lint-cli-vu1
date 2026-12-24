@@ -57,3 +57,6 @@ All notable changes to this project are documented in this file, grouped by deve
 ### Behavior changes
 - Unified the test command in `README.md` to `python -m unittest discover -v` and documented the public API and CLI behavior.
 - Organized `.gitignore` rules for Python caches, virtual environments, editor temporary files, and build artifacts.
+
+### Compatibility
+- Initial documented baseline: `profile_csv_text` returns `{column: {count, missing, unique[, min, max, mean]}}`; CLI without arguments exits 0 with no output.
