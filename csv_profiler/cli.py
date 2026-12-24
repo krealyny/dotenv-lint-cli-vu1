@@ -18,6 +18,26 @@ from .stats import BASE_STAT_KEYS, NUMERIC_STAT_KEYS
 DEFAULT_FORMAT = "text"
 
 
+class _VersionAction(argparse.Action):
+    """Print the package version and exit without profiling."""
+
+    def __init__(self, option_strings: Sequence[str], dest: str, **kwargs: Any) -> None:
+        kwargs.setdefault("nargs", 0)
+        kwargs.setdefault("default", argparse.SUPPRESS)
+        super().__init__(option_strings, dest, **kwargs)
+
+    def __call__(
+        self,
+        parser: argparse.ArgumentParser,
+        namespace: argparse.Namespace,
+        values: Any,
+        option_string: Optional[str] = None,
+    ) -> None:
+        out = getattr(namespace, "_version_stream", sys.stdout)
+        out.write(f"profiler.py {__version__}\n")
+        parser.exit()
+
+
 def format_report(
     report: Mapping[str, Mapping[str, Any]], *, output_format: str = DEFAULT_FORMAT
 ) -> str:
