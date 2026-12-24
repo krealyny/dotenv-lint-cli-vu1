@@ -25,7 +25,7 @@ The implementation lives in the `csv_profiler` package; `profiler.py` is a backw
 ```text
 profiler.py              Compatibility facade: re-exports the public API and delegates CLI execution
 csv_profiler/
-  __init__.py            Public package API and version-free exports
+  __init__.py            Authoritative public API, __version__ ("1.0.0"), and __all__
   __main__.py            `python -m csv_profiler` entrypoint
   errors.py              Structured ProfileError with line/column/code details
   io.py                  Streaming CSV reader, delimiter validation, parsing helpers
