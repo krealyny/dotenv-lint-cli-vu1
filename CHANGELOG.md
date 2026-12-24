@@ -23,9 +23,9 @@ All notable changes to this project are documented in this file, grouped by deve
 - `DEFAULT_DELIMITER` and `DEFAULT_MISSING_VALUES` constants, re-exported by `csv_profiler` and `profiler.py`.
 - 30 new unit tests covering streaming accuracy, compensated summation, custom missing tokens, delimiters, encodings, strict numeric validation, JSON/text formatting, and CLI subprocess behavior.
 
-### Changed
-- `stats.py` replaces list-based numeric aggregation with Neumaier-compensated running sums; memory no longer scales with row count.
-- `io.py` and `core.py` validate delimiters, reject duplicate column names, and propagate structured line/column errors; `parse_csv_text` and `read_csv_path` retain in-memory behavior with optional new parameters.
+### Behavior changes
+- `stats.py` replaces list-based numeric aggregation with Neumaier-compensated running sums; memory no longer scales with row count (it scales with distinct non-missing values instead), and `-0.0` is normalized to `0.0`.
+- `io.py` and `core.py` validate delimiters/encodings, reject duplicate column names, and propagate structured line/column errors; `parse_csv_text` and `read_csv_path` retain in-memory behavior with optional new parameters.
 - `format_report` accepts `output_format="text"` or `"json"`; CLI stdin strips a leading UTF-8 BOM.
 - `README.md` documents streaming behavior, the expanded API, and all new CLI options with examples.
 
