@@ -11,6 +11,8 @@ Public API:
 
 from __future__ import annotations
 
+__version__ = "1.0.0"
+
 from .cli import build_parser, format_error, format_report, main, run_cli
 from .core import (
     profile_columns,
