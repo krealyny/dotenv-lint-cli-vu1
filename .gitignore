@@ -43,3 +43,9 @@ pip-wheel-metadata/
 *.log
 *.tmp
 *.bak
+*.part
+*.orig
+*.rej
+.cache/
+tmp/
+temp/
