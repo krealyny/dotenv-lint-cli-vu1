@@ -146,7 +146,7 @@ A leading UTF-8 BOM is stripped when reading from stdin. Empty header cells are 
 
 ## Error codes and exit status
 
-## API
+Reports go to **stdout**; errors go to **stderr**; exit status is `0` on success, `1` for input/data/validation errors, and `2` for invalid CLI arguments (`invalid_arguments`).
 
 `csv_profiler` (and `profiler.py`) exposes:
 
