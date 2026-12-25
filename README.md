@@ -257,7 +257,7 @@ status = run_cli(["data.csv", "--json"], stdout=out, stderr=err)
 
 Memory is therefore **O(distinct values across selected columns)**, not O(rows): file size does not grow the working set, but high-cardinality columns (e.g. IDs, timestamps) dominate memory. Numeric means use Neumaier compensated summation to avoid precision loss when large values precede small deltas. `parse_csv_text` and `read_csv_path` are intentionally in-memory helpers that return `{column: [values]}`; use them only for small inputs or when the raw cell values are needed.
 
-Errors are written to stderr and exit with status 1. In text mode they include the physical line number and column name when available (e.g. `error: line 3, column 'b': non-numeric value 'oops' in strict-numeric mode`); in JSON mode stderr contains `{"ok": false, "error": {"code": ..., "message": ..., "line": ..., "column": ...}}` (with `line`/`column` omitted when unknown).
+Parsing overhead is dominated by Python's standard-library `csv` module; streaming avoids an extra full-file string allocation and a second pass over rows. Selecting a subset of columns with `--columns` reduces both per-row work and distinct-value memory.
 
 ## Run Tests
 
