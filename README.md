@@ -259,7 +259,7 @@ Memory is therefore **O(distinct values across selected columns)**, not O(rows):
 
 Parsing overhead is dominated by Python's standard-library `csv` module; streaming avoids an extra full-file string allocation and a second pass over rows. Selecting a subset of columns with `--columns` reduces both per-row work and distinct-value memory.
 
-## Run Tests
+## Run tests
 
 ```bash
 python -m unittest discover -v
