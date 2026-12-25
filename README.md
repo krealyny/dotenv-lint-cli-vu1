@@ -148,7 +148,43 @@ A leading UTF-8 BOM is stripped when reading from stdin. Empty header cells are 
 
 Reports go to **stdout**; errors go to **stderr**; exit status is `0` on success, `1` for input/data/validation errors, and `2` for invalid CLI arguments (`invalid_arguments`).
 
-`csv_profiler` (and `profiler.py`) exposes:
+Text mode writes `error: ...` with the 1-based physical line number and column name when available:
+
+```text
+error: line 3, column 'b': non-numeric value 'oops' in strict-numeric mode
+```
+
+JSON mode writes a structured object (`line` and `column` are omitted when unknown):
+
+```json
+{"ok": false, "error": {"code": "strict_numeric", "message": "non-numeric value 'oops' in strict-numeric mode", "line": 3, "column": "b"}}
+```
+
+`ProfileError` carries `.code`, `.message`, `.line`, `.column`, and `.to_dict()`. Error codes emitted by the library and CLI:
+
+| Code | Trigger |
+| --- | --- |
+| `strict_numeric` | Non-missing cell is not a finite float with `strict_numeric=True`. |
+| `duplicate_column` | Duplicate non-empty header name. |
+| `invalid_delimiter` | `--delimiter` is not a single non-newline character. |
+| `invalid_encoding` | `--encoding` is empty or not a known Python codec. |
+| `csv_syntax` | `csv.reader` fails to parse a row. |
+| `invalid_columns` | Empty/duplicate `--columns` list, unknown column names, or non-`field_N` names with `--no-header`. |
+| `invalid_format` | `format_report` / `format_error` called with an unsupported output format. |
+| `invalid_arguments` | Invalid CLI arguments (argparse errors routed through structured errors, exit 2). |
+| `invalid_header` | Column positions do not match the header in `_ProfilePipeline.parse_header`. |
+| `invalid_row` | Row is not a sequence of strings, or negative width in `assign_positional_columns`. |
+| `invalid_cell` | Cell value is not a `str`. |
+| `invalid_column` | Empty or non-string column name in `StreamingProfiler.set_columns`. |
+| `invalid_position` | Negative or non-integer column position in `StreamingProfiler.add_row`. |
+| `invalid_missing_value` | Non-string token passed to `normalize_missing_values`. |
+| `ragged_columns` | Unequal sequence lengths passed to `profile_columns`. |
+| `column_count_mismatch` | Accumulators saw different numbers of values in `StreamingProfiler.report`. |
+| `input_error` | File I/O, decoding, or CSV errors wrapped by `run_cli`. |
+| `row_validation` | Default code when `ProfileError.from_exception` wraps a plain exception. |
+| `profile_error` | Default code for a bare `ProfileError`. |
+
+## Python API
 
 ```python
 from csv_profiler import profile_csv_text
