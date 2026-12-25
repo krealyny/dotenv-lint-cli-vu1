@@ -243,7 +243,9 @@ with open("large.csv", encoding="utf-8", newline="") as handle:
 import io
 from csv_profiler import run_cli
 
-Examples:
+out, err = io.StringIO(), io.StringIO()
+status = run_cli(["data.csv", "--json"], stdout=out, stderr=err)
+```
 
 ```bash
 # JSON report for pipelines
