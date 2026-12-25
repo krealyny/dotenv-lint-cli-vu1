@@ -44,7 +44,7 @@ python -m csv_profiler data.csv
 
 ### Migrating from `profiler.py`
 
-Existing imports continue to work unchanged:
+Existing imports continue to work unchanged; `profiler.py` re-exports the identical function objects from `csv_profiler`:
 
 ```python
 from profiler import profile_csv_text
