@@ -60,9 +60,86 @@ from csv_profiler import profile_csv_text, profile_csv_path, profile_stream
 
 Given `data.csv`:
 
-```python
-with open("large.csv", encoding="utf-8", newline="") as handle:
-    summary = profile_stream(handle, delimiter=";", missing_values=["N/A", "null"])
+```csv
+name,score
+alice,90
+bob,80
+charlie,
+```
+
+Text report (default CSV output, stdout):
+
+```bash
+python profiler.py data.csv
+```
+
+```text
+column,count,missing,unique,min,max,mean
+name,3,0,3,,,
+score,3,1,2,80.0,90.0,85.0
+```
+
+The header is always `column,count,missing,unique[,min,max,mean]`; `min`/`max`/`mean` columns are included only if at least one column is numeric. Empty cells in non-numeric columns are left blank in the CSV text.
+
+JSON report (`--format json` or the `--json` shortcut):
+
+```bash
+python profiler.py data.csv --format json
+```
+
+```json
+{
+  "name": {
+    "count": 3,
+    "missing": 0,
+    "unique": 3
+  },
+  "score": {
+    "count": 3,
+    "missing": 1,
+    "unique": 2,
+    "min": 80.0,
+    "max": 90.0,
+    "mean": 85.0
+  }
+}
+```
+
+Reports preserve header order (or the order requested via `--columns`). Cron- or pipeline-friendly usage from stdin:
+
+```bash
+cat data.csv | python profiler.py - --format json
+```
+
+Running `python profiler.py` or `python -m csv_profiler` with no path produces no output and exits 0 (baseline no-op compatibility); option values are still validated.
+
+## CLI options
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `path` | none | Path to a CSV file, or `-` for stdin; omit for no-op compatibility mode. |
+| `--format {text,json}` | `text` | CSV table (default) or machine-readable JSON report. |
+| `--json` | off | Shortcut for `--format json`; mutually exclusive with `--format`. |
+| `--delimiter CHAR` | `,` | Single-character CSV field delimiter (not `\r` or `\n`). |
+| `--encoding ENCODING` | `utf-8` | Codec name for file input, validated against the Python codec registry. |
+| `--no-header` | off | Treat all rows as data; name columns `field_1`, `field_2`, ... from the first row's width (mutually exclusive with `--columns`). |
+| `--columns NAMES` | all | Comma-separated header columns to include, in output order (mutually exclusive with `--no-header`). |
+| `--missing-values TOKENS` | empty cells only | Comma-separated, case-insensitive tokens treated as missing (e.g. `N/A,null`). |
+| `--strict-numeric` | off | Fail on the first non-missing cell that is not a finite float. |
+| `--version` | — | Print `profiler.py 1.0.0` and exit 0. |
+
+Examples:
+
+```bash
+# Semicolon-delimited cp1252 file with custom missing tokens and column selection
+python -m csv_profiler data.csv --delimiter ';' --encoding cp1252 \
+    --missing-values 'N/A,null' --columns 'name,score'
+
+# Headerless CSV (columns are named field_1, field_2, ... positionally)
+python profiler.py headerless.csv --no-header
+
+# Strict numeric validation from stdin, JSON output
+cat data.csv | python profiler.py - --strict-numeric --format json
 ```
 
 For each column, the report contains `count` (data rows), `missing` (empty or configured missing tokens), and `unique` (distinct non-empty, non-missing values, stripped). When every non-empty, non-missing value parses as a finite float, `min`, `max`, and `mean` (rounded to 4 decimals) are included as well. `strict_numeric=True` raises `ProfileError` with the 1-based physical line number and column name on the first non-numeric cell.
