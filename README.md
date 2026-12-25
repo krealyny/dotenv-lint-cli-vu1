@@ -265,5 +265,12 @@ Parsing overhead is dominated by Python's standard-library `csv` module; streami
 python -m unittest discover -v
 ```
 
-## Author
-Maintained by @Maxwell Patton.
+The suite (52 tests in `test_profiler.py`) uses only `unittest` and temporary directories created by `tempfile.TemporaryDirectory`, requiring no external fixtures or network access. Quick CLI smoke check:
+
+```bash
+python profiler.py --version
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE). Maintained by @Maxwell Patton.
