@@ -207,6 +207,8 @@ For each column, `count` is the number of data rows, `missing` is the number of 
 | `select_columns` / `normalize_column_selection` | `csv_profiler.core` | Validate and order column selections. |
 | `parse_csv_text(text, delimiter=",", ...)` | `csv_profiler.io` | Parse CSV text into `{column: [stripped values]}`. |
 | `read_csv_path(path, encoding="utf-8", ...)` | `csv_profiler.io` | Read a CSV file and parse its columns in memory. |
+| `StreamingCsvReader` | `csv_profiler.io` | Row-by-row CSV reader with header validation. |
+| `validate_delimiter` / `validate_encoding` | `csv_profiler.io` | Validate delimiter and codec name. |
 | `compute_column_stats(values, ...)` | `csv_profiler.stats` | Compute the stats dict for a single column. |
 | `ColumnAccumulator` / `StreamingProfiler` | `csv_profiler.stats` | Reusable constant-memory accumulation primitives. |
 | `normalize_missing_values(tokens)` | `csv_profiler.stats` | Normalize custom missing-value tokens (stripped, lowercased). |
