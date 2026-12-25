@@ -221,7 +221,8 @@ Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENC
 
 Streaming example with custom options:
 
-Pass a file path to print a CSV-formatted report; pass `-` to read from stdin:
+```python
+from csv_profiler import profile_stream, ProfileError
 
 ```bash
 python profiler.py data.csv
