@@ -251,9 +251,11 @@ status = run_cli(["data.csv", "--json"], stdout=out, stderr=err)
 
 `profile_csv_path` and `profile_stream` consume one row at a time via `csv.reader` and feed each cell into a `ColumnAccumulator`. Per column, the retained state is limited to:
 
-# Strict numeric validation from stdin
-cat data.csv | python profiler.py - --strict-numeric --format json
-```
+- `count` and `missing` counters,
+- a `unique` set of distinct non-missing stripped values,
+- `min` / `max` extremes and a Neumaier-compensated running sum (plus compensation term) for `mean`.
+
+Memory is therefore **O(distinct values across selected columns)**, not O(rows): file size does not grow the working set, but high-cardinality columns (e.g. IDs, timestamps) dominate memory. Numeric means use Neumaier compensated summation to avoid precision loss when large values precede small deltas. `parse_csv_text` and `read_csv_path` are intentionally in-memory helpers that return `{column: [values]}`; use them only for small inputs or when the raw cell values are needed.
 
 Errors are written to stderr and exit with status 1. In text mode they include the physical line number and column name when available (e.g. `error: line 3, column 'b': non-numeric value 'oops' in strict-numeric mode`); in JSON mode stderr contains `{"ok": false, "error": {"code": ..., "message": ..., "line": ..., "column": ...}}` (with `line`/`column` omitted when unknown).
 
