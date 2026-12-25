@@ -200,6 +200,11 @@ For each column, `count` is the number of data rows, `missing` is the number of 
 
 | Function / Class | Module | Description |
 | --- | --- | --- |
+| `profile_stream(stream, ...)` | `csv_profiler.core` | Profile any text stream row by row. |
+| `profile_csv_text(text, ...)` | `csv_profiler.core` | Profile CSV text with streaming aggregation. |
+| `profile_csv_path(path, encoding="utf-8", ...)` | `csv_profiler.core` | Stream and profile a CSV file on disk. |
+| `profile_columns(columns, ...)` | `csv_profiler.core` | Profile already-parsed `{column: [values]}` data. |
+| `select_columns` / `normalize_column_selection` | `csv_profiler.core` | Validate and order column selections. |
 | `parse_csv_text(text, delimiter=",", ...)` | `csv_profiler.io` | Parse CSV text into `{column: [stripped values]}`. |
 | `read_csv_path(path, encoding="utf-8", ...)` | `csv_profiler.io` | Read a CSV file and parse its columns in memory. |
 | `compute_column_stats(values, ...)` | `csv_profiler.stats` | Compute the stats dict for a single column. |
