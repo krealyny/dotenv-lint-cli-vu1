@@ -214,10 +214,8 @@ For each column, `count` is the number of data rows, `missing` is the number of 
 | `normalize_missing_values(tokens)` | `csv_profiler.stats` | Normalize custom missing tokens (stripped, lowercased). |
 | `format_report(report, output_format="text")` | `csv_profiler.cli` | Render a report as CSV text or JSON. |
 | `format_error(error, output_format="text")` | `csv_profiler.cli` | Render a `ProfileError` for stderr. |
-| `ProfileError` | `csv_profiler.errors` | Structured error carrying `.line`, `.column`, `.code`, `.to_dict()`. |
-| `build_parser()` / `run_cli(argv=None, ...)` / `main()` | `csv_profiler.cli` | Build the CLI parser / run the CLI programmatically. |
-
-Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENCODING`, `DEFAULT_DELIMITER`, `DEFAULT_MISSING_VALUES`.
+| `build_parser()` / `run_cli(argv=None, ...)` / `main()` | `csv_profiler.cli` | Build the CLI parser or run the CLI programmatically. |
+| `ProfileError` | `csv_profiler.errors` | Structured error with `.line`, `.column`, `.code`, `.to_dict()`. |
 
 ## CLI
 
