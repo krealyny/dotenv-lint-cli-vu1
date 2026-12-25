@@ -224,10 +224,17 @@ Streaming example with custom options:
 ```python
 from csv_profiler import profile_stream, ProfileError
 
-```bash
-python profiler.py data.csv
-python -m csv_profiler data.csv --encoding utf-8
-python profiler.py - < data.csv
+with open("large.csv", encoding="utf-8", newline="") as handle:
+    try:
+        summary = profile_stream(
+            handle,
+            delimiter=";",
+            missing_values=["N/A", "null"],
+            has_header=True,
+            columns=["name", "score"],
+        )
+    except ProfileError as error:
+        print(error.to_dict())
 ```
 
 ### Options
