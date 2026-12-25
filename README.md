@@ -210,12 +210,8 @@ For each column, `count` is the number of data rows, `missing` is the number of 
 | `StreamingCsvReader` | `csv_profiler.io` | Row-by-row CSV reader with header validation. |
 | `validate_delimiter` / `validate_encoding` | `csv_profiler.io` | Validate delimiter and codec name. |
 | `compute_column_stats(values, ...)` | `csv_profiler.stats` | Compute the stats dict for a single column. |
-| `ColumnAccumulator` / `StreamingProfiler` | `csv_profiler.stats` | Reusable constant-memory accumulation primitives. |
-| `normalize_missing_values(tokens)` | `csv_profiler.stats` | Normalize custom missing-value tokens (stripped, lowercased). |
-| `profile_columns(columns, ...)` | `csv_profiler.core` | Profile already-parsed column data. |
-| `profile_stream(stream, ...)` | `csv_profiler.core` | Profile any text stream row by row. |
-| `profile_csv_text(text, ...)` | `csv_profiler.core` | Parse and profile CSV text with streaming aggregation. |
-| `profile_csv_path(path, encoding="utf-8", ...)` | `csv_profiler.core` | Stream and profile a CSV file on disk. |
+| `ColumnAccumulator` / `StreamingProfiler` | `csv_profiler.stats` | Reusable incremental accumulation primitives. |
+| `normalize_missing_values(tokens)` | `csv_profiler.stats` | Normalize custom missing tokens (stripped, lowercased). |
 | `format_report(report, output_format="text")` | `csv_profiler.cli` | Render a report as CSV text or JSON. |
 | `format_error(error, output_format="text")` | `csv_profiler.cli` | Render a `ProfileError` for stderr. |
 | `ProfileError` | `csv_profiler.errors` | Structured error carrying `.line`, `.column`, `.code`, `.to_dict()`. |
