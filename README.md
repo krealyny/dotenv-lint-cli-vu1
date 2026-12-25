@@ -217,7 +217,7 @@ For each column, `count` is the number of data rows, `missing` is the number of 
 | `build_parser()` / `run_cli(argv=None, ...)` / `main()` | `csv_profiler.cli` | Build the CLI parser or run the CLI programmatically. |
 | `ProfileError` | `csv_profiler.errors` | Structured error with `.line`, `.column`, `.code`, `.to_dict()`. |
 
-## CLI
+Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENCODING`, `DEFAULT_DELIMITER`, `DEFAULT_MISSING_VALUES`, `__version__` — all re-exported by `csv_profiler` and `profiler.py` (except `__version__` in `csv_profiler.core.__all__`).
 
 Running `python profiler.py` or `python -m csv_profiler` with no arguments produces no output and exits with status 0 (baseline no-op compatibility).
 
