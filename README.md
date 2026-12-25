@@ -237,7 +237,7 @@ with open("large.csv", encoding="utf-8", newline="") as handle:
         print(error.to_dict())
 ```
 
-### Options
+`run_cli` can be called in-process with explicit streams for testing or embedding:
 
 | Option | Default | Description |
 | --- | --- | --- |
