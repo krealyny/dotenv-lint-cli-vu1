@@ -247,9 +247,7 @@ out, err = io.StringIO(), io.StringIO()
 status = run_cli(["data.csv", "--json"], stdout=out, stderr=err)
 ```
 
-```bash
-# JSON report for pipelines
-python profiler.py data.csv --format json
+## Performance and memory
 
 # Semicolon-delimited Latin-1 file with custom missing tokens
 python -m csv_profiler data.csv --delimiter ';' --encoding cp1252 --missing-values 'N/A,null'
