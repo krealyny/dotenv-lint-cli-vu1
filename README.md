@@ -50,7 +50,7 @@ Existing imports continue to work unchanged; `profiler.py` re-exports the identi
 from profiler import profile_csv_text
 ```
 
-New code should prefer the package entrypoint (identical function objects are re-exported by `profiler.py`):
+New code should prefer the package entrypoint:
 
 ```python
 from csv_profiler import profile_csv_text, profile_csv_path, profile_stream
