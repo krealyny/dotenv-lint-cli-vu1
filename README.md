@@ -35,6 +35,13 @@ csv_profiler/
 test_profiler.py         Unit tests for all layers, facade compatibility, and CLI behavior
 ```
 
+Both CLI launchers share one call chain (`csv_profiler.cli.main()`):
+
+```bash
+python profiler.py data.csv
+python -m csv_profiler data.csv
+```
+
 ### Migrating from `profiler.py`
 
 Existing imports continue to work unchanged:
