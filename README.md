@@ -219,7 +219,7 @@ For each column, `count` is the number of data rows, `missing` is the number of 
 
 Constants: `BASE_STAT_KEYS`, `NUMERIC_STAT_KEYS`, `MEAN_PRECISION`, `DEFAULT_ENCODING`, `DEFAULT_DELIMITER`, `DEFAULT_MISSING_VALUES`, `__version__` — all re-exported by `csv_profiler` and `profiler.py` (except `__version__` in `csv_profiler.core.__all__`).
 
-Running `python profiler.py` or `python -m csv_profiler` with no arguments produces no output and exits with status 0 (baseline no-op compatibility).
+Streaming example with custom options:
 
 Pass a file path to print a CSV-formatted report; pass `-` to read from stdin:
 
