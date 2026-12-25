@@ -58,7 +58,7 @@ from csv_profiler import profile_csv_text, profile_csv_path, profile_stream
 
 ## Quick start and example output
 
-`profile_csv_path` and `profile_stream` consume rows one at a time via `csv.reader`, keeping only counters, distinct non-missing values, numeric extremes and a Neumaier-compensated running sum per column. Memory grows with the number of distinct values, not with the number of rows. `parse_csv_text` / `read_csv_path` remain available when an in-memory `{column: [values]}` mapping is explicitly needed.
+Given `data.csv`:
 
 ```python
 with open("large.csv", encoding="utf-8", newline="") as handle:
