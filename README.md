@@ -196,7 +196,7 @@ summary = profile_csv_text("name,score\nalice,90\nbob,80\ncharlie,\n")
 # }
 ```
 
-Additional public helpers:
+For each column, `count` is the number of data rows, `missing` is the number of empty or configured missing tokens (case-insensitive, stripped), and `unique` is the number of distinct non-missing stripped values. When every non-missing value parses as a finite float, `min`, `max`, and `mean` (rounded to 4 decimals via `MEAN_PRECISION`, with `-0.0` normalized to `0.0`) are included; otherwise all three are omitted. Non-finite floats (`nan`, `inf`, `-inf`) count as non-numeric. In `strict_numeric=True` mode the first non-numeric cell raises `ProfileError` with the 1-based physical line number and column name.
 
 | Function / Class | Module | Description |
 | --- | --- | --- |
