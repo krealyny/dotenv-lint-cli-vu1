@@ -239,13 +239,9 @@ with open("large.csv", encoding="utf-8", newline="") as handle:
 
 `run_cli` can be called in-process with explicit streams for testing or embedding:
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `--format {text,json}` | `text` | CSV table (default) or machine-readable JSON report. |
-| `--delimiter CHAR` | `,` | Single-character CSV field delimiter. |
-| `--encoding ENCODING` | `utf-8` | Text encoding for the input file. |
-| `--missing-values TOKENS` | empty cells only | Comma-separated, case-insensitive tokens treated as missing (e.g. `N/A,null`). |
-| `--strict-numeric` | off | Fail on the first non-missing cell that is not a finite number. |
+```python
+import io
+from csv_profiler import run_cli
 
 Examples:
 
