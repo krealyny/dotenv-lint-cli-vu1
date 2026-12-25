@@ -249,8 +249,7 @@ status = run_cli(["data.csv", "--json"], stdout=out, stderr=err)
 
 ## Performance and memory
 
-# Semicolon-delimited Latin-1 file with custom missing tokens
-python -m csv_profiler data.csv --delimiter ';' --encoding cp1252 --missing-values 'N/A,null'
+`profile_csv_path` and `profile_stream` consume one row at a time via `csv.reader` and feed each cell into a `ColumnAccumulator`. Per column, the retained state is limited to:
 
 # Strict numeric validation from stdin
 cat data.csv | python profiler.py - --strict-numeric --format json
