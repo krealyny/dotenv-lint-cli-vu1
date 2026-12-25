@@ -142,7 +142,9 @@ python profiler.py headerless.csv --no-header
 cat data.csv | python profiler.py - --strict-numeric --format json
 ```
 
-For each column, the report contains `count` (data rows), `missing` (empty or configured missing tokens), and `unique` (distinct non-empty, non-missing values, stripped). When every non-empty, non-missing value parses as a finite float, `min`, `max`, and `mean` (rounded to 4 decimals) are included as well. `strict_numeric=True` raises `ProfileError` with the 1-based physical line number and column name on the first non-numeric cell.
+A leading UTF-8 BOM is stripped when reading from stdin. Empty header cells are skipped; duplicate non-empty header names are rejected. Short rows are padded with missing values and extra fields are ignored.
+
+## Error codes and exit status
 
 ## API
 
